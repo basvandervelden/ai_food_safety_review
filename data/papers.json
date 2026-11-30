@@ -2,22 +2,22 @@
   "meta": {
     "mode": "automated_candidates",
     "title": "Living AI for Food Safety",
-    "updated_at": "2026-11-29T15:37:30Z",
+    "updated_at": "2026-11-30T19:17:50Z",
     "note": "Automated candidate evidence map; not a validated systematic review. Publication-date search may miss delayed indexing.",
     "original_review_doi": "10.1038/s41538-026-00925-1",
     "source": "OpenAlex title/abstract search + optional LLM classification",
-    "retrieved": 4051,
-    "new_candidates": 3,
-    "review_queue": 352,
+    "retrieved": 4057,
+    "new_candidates": 1,
+    "review_queue": 353,
     "lookback_days": null,
     "search_start": "2024-01-01",
-    "search_end": "2026-11-29",
+    "search_end": "2026-11-30",
     "max_pages": 20,
     "search_progress": {
       "status": "completed",
       "signature": "adff9f6a16d684ab",
       "calls_this_run": 104,
-      "last_checked": "2026-11-29",
+      "last_checked": "2026-11-30",
       "coverage_warnings": []
     },
     "query_count": 19,
@@ -9065,6 +9065,39 @@
         "status": "automated_candidate",
         "confidence": 0.66,
         "reason": "Keyword evidence: 1 food-safety signals, 2 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.70917/ijcisim-2026-2008",
+      "doi": "10.70917/ijcisim-2026-2008",
+      "title": "Real-time detection and analysis of foodborne pathogens using IoT and Machine Learning Techniques",
+      "authors": [
+        "Amruta Vijay Surana",
+        "Chin‐Shiuh Shieh",
+        "Mong‐Fong Horng",
+        "Dilip Kumar Jang Bahadur Saini",
+        "Pooja Chetan Sharma"
+      ],
+      "date": "2026-06-19",
+      "year": 2026,
+      "journal": "International Journal of Computer Information Systems and Industrial Management Applications",
+      "url": "https://doi.org/10.70917/ijcisim-2026-2008",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-11-30",
+      "openalex_id": "https://openalex.org/W7240933360",
+      "domain": "Microbiological hazards",
+      "application": "Inspection & enforcement",
+      "data_type": "Spectroscopy",
+      "ai_method": "Classical machine learning",
+      "ai_family": "Machine learning (ML)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.84,
+        "reason": "Keyword evidence: 4 food-safety signals, 1 AI signals. Heuristic output requires validation.",
         "classification_method": "heuristic"
       }
     },

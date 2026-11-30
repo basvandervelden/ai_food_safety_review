@@ -1400,6 +1400,13 @@
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
   {
+    "id": "doi:10.22214/ijraset.2026.85030",
+    "title": "Food Waste Intelligence: A Predictive-Prescriptive Machine Learning Framework for Food Waste Reduction and Surplus Donation Analysis",
+    "doi": "10.22214/ijraset.2026.85030",
+    "score": 0.48,
+    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
+  },
+  {
     "id": "doi:10.1016/j.trac.2026.119276",
     "title": "Artificial intelligence in food safety immunoassays: From signal processing mechanisms to on-site intelligent sensing platforms",
     "doi": "10.1016/j.trac.2026.119276",
