@@ -1,19 +1,19 @@
 {
-  "generated_on": "2026-11-30",
-  "new_last_30_days": 124,
+  "generated_on": "2026-12-02",
+  "new_last_30_days": 127,
   "domains": {
-    "General food safety": 49,
+    "General food safety": 50,
+    "Food fraud & authenticity": 18,
     "Chemical hazards": 27,
-    "Food fraud & authenticity": 17,
-    "Microbiological hazards": 30,
+    "Microbiological hazards": 31,
     "Foodborne illness": 1
   },
   "recent_ids": [
+    "doi:10.11591/ijai.v15.i6.pp5643-5656",
+    "doi:10.3390/chemosensors14120268",
     "doi:10.1021/acs.analchem.6c02156",
     "doi:10.3390/su182312096",
-    "doi:10.1080/10408347.2026.2757659",
-    "doi:10.1021/acssensors.6c04275",
-    "doi:10.3389/frai.2026.1904306"
+    "doi:10.1080/10408347.2026.2757659"
   ],
   "caveat": "Counts reflect ingestion into this prototype, not all papers published in the period."
 }

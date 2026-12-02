@@ -2,28 +2,92 @@
   "meta": {
     "mode": "automated_candidates",
     "title": "Living AI for Food Safety",
-    "updated_at": "2026-11-30T19:17:50Z",
+    "updated_at": "2026-12-02T02:38:07Z",
     "note": "Automated candidate evidence map; not a validated systematic review. Publication-date search may miss delayed indexing.",
     "original_review_doi": "10.1038/s41538-026-00925-1",
     "source": "OpenAlex title/abstract search + optional LLM classification",
     "retrieved": 4057,
-    "new_candidates": 1,
+    "new_candidates": 3,
     "review_queue": 353,
     "lookback_days": null,
     "search_start": "2024-01-01",
-    "search_end": "2026-11-30",
+    "search_end": "2026-12-02",
     "max_pages": 20,
     "search_progress": {
       "status": "completed",
       "signature": "adff9f6a16d684ab",
       "calls_this_run": 104,
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "coverage_warnings": []
     },
     "query_count": 19,
     "llm_enabled": false
   },
   "papers": [
+    {
+      "id": "doi:10.11591/ijai.v15.i6.pp5643-5656",
+      "doi": "10.11591/ijai.v15.i6.pp5643-5656",
+      "title": "Fruit sorting and quality assessment using convolutional neural networks and vision transforms",
+      "authors": [
+        "S Divyashree",
+        "A. Krishna",
+        "Anitha Arekattedoddi Chikkalingaiah"
+      ],
+      "date": "2026-12-01",
+      "year": 2026,
+      "journal": "IAES International Journal of Artificial Intelligence",
+      "url": "https://doi.org/10.11591/ijai.v15.i6.pp5643-5656",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-02",
+      "openalex_id": "https://openalex.org/W7240557687",
+      "domain": "General food safety",
+      "application": "Inspection & enforcement",
+      "data_type": "Other",
+      "ai_method": "Deep learning",
+      "ai_family": "Deep learning (DL)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.84,
+        "reason": "Keyword evidence: 1 food-safety signals, 5 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.3390/chemosensors14120268",
+      "doi": "10.3390/chemosensors14120268",
+      "title": "Spectroscopy-Driven Chemometric and Artificial Intelligence Frameworks for Milk and Dairy Analysis: A Systematic Review of Adulteration Detection, Authenticity Assessment, Validation, and Deployment",
+      "authors": [
+        "Anup Majumder",
+        "Munib Ahmed",
+        "Habeeb Abolaji Babatunde",
+        "Owen M. McDougal",
+        "Tim Andersen"
+      ],
+      "date": "2026-11-29",
+      "year": 2026,
+      "journal": "Chemosensors",
+      "url": "https://doi.org/10.3390/chemosensors14120268",
+      "publication_type": "Review",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-02",
+      "openalex_id": "https://openalex.org/W7241673715",
+      "domain": "Food fraud & authenticity",
+      "application": "Methods & perspectives",
+      "data_type": "Spectroscopy",
+      "ai_method": "Review / synthesis",
+      "ai_family": "Other / mixed",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.84,
+        "reason": "Keyword evidence: 2 food-safety signals, 2 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
     {
       "id": "doi:10.1021/acs.analchem.6c02156",
       "doi": "10.1021/acs.analchem.6c02156",
@@ -1016,6 +1080,39 @@
         "status": "automated_candidate",
         "confidence": 0.66,
         "reason": "Keyword evidence: 1 food-safety signals, 2 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.1016/j.fochx.2026.104902",
+      "doi": "10.1016/j.fochx.2026.104902",
+      "title": "Consolidation and integration gaps in omics, predictive microbiology and one health for food-safety risk assessment",
+      "authors": [
+        "Hongli Zhang",
+        "Guangwei Shi",
+        "Xing Si",
+        "Yawei Liu",
+        "Minyi He"
+      ],
+      "date": "2026-11-01",
+      "year": 2026,
+      "journal": "Food Chemistry X",
+      "url": "https://doi.org/10.1016/j.fochx.2026.104902",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-02",
+      "openalex_id": "https://openalex.org/W7241667053",
+      "domain": "Microbiological hazards",
+      "application": "Risk forecasting",
+      "data_type": "Other",
+      "ai_method": "LLMs / foundation models",
+      "ai_family": "LLMs / foundation models",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.97,
+        "reason": "Keyword evidence: 2 food-safety signals, 4 AI signals. Heuristic output requires validation.",
         "classification_method": "heuristic"
       }
     },
