@@ -2,28 +2,59 @@
   "meta": {
     "mode": "automated_candidates",
     "title": "Living AI for Food Safety",
-    "updated_at": "2026-12-03T07:27:40Z",
+    "updated_at": "2026-12-04T14:55:18Z",
     "note": "Automated candidate evidence map; not a validated systematic review. Publication-date search may miss delayed indexing.",
     "original_review_doi": "10.1038/s41538-026-00925-1",
     "source": "OpenAlex title/abstract search + optional LLM classification",
-    "retrieved": 4066,
+    "retrieved": 4074,
     "new_candidates": 1,
     "review_queue": 354,
     "lookback_days": null,
     "search_start": "2024-01-01",
-    "search_end": "2026-12-03",
+    "search_end": "2026-12-04",
     "max_pages": 20,
     "search_progress": {
       "status": "completed",
       "signature": "adff9f6a16d684ab",
-      "calls_this_run": 105,
-      "last_checked": "2026-12-03",
+      "calls_this_run": 106,
+      "last_checked": "2026-12-04",
       "coverage_warnings": []
     },
     "query_count": 19,
     "llm_enabled": false
   },
   "papers": [
+    {
+      "id": "doi:10.24867/jpe-2026-02-001",
+      "doi": "10.24867/jpe-2026-02-001",
+      "title": "A comprehensive review on advances in food packaging machinery",
+      "authors": [
+        "Kehinde Monsuru Adeleke",
+        "Sesan Peter Ayodeji",
+        "Michael Kanisuru Adeyeri"
+      ],
+      "date": "2026-12-01",
+      "year": 2026,
+      "journal": "Journal of Production Engineering",
+      "url": "https://doi.org/10.24867/jpe-2026-02-001",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-04",
+      "openalex_id": "https://openalex.org/W7242314002",
+      "domain": "General food safety",
+      "application": "Methods & perspectives",
+      "data_type": "Literature & reviews",
+      "ai_method": "Review / synthesis",
+      "ai_family": "Other / mixed",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.66,
+        "reason": "Keyword evidence: 1 food-safety signals, 2 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
     {
       "id": "doi:10.11591/ijai.v15.i6.pp5643-5656",
       "doi": "10.11591/ijai.v15.i6.pp5643-5656",
