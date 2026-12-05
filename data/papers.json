@@ -2,28 +2,62 @@
   "meta": {
     "mode": "automated_candidates",
     "title": "Living AI for Food Safety",
-    "updated_at": "2026-12-04T14:55:18Z",
+    "updated_at": "2026-12-05T15:43:37Z",
     "note": "Automated candidate evidence map; not a validated systematic review. Publication-date search may miss delayed indexing.",
     "original_review_doi": "10.1038/s41538-026-00925-1",
     "source": "OpenAlex title/abstract search + optional LLM classification",
-    "retrieved": 4074,
-    "new_candidates": 1,
+    "retrieved": 4081,
+    "new_candidates": 3,
     "review_queue": 354,
     "lookback_days": null,
     "search_start": "2024-01-01",
-    "search_end": "2026-12-04",
+    "search_end": "2026-12-05",
     "max_pages": 20,
     "search_progress": {
       "status": "completed",
       "signature": "adff9f6a16d684ab",
       "calls_this_run": 106,
-      "last_checked": "2026-12-04",
+      "last_checked": "2026-12-05",
       "coverage_warnings": []
     },
     "query_count": 19,
     "llm_enabled": false
   },
   "papers": [
+    {
+      "id": "doi:10.1021/acs.analchem.6c05065",
+      "doi": "10.1021/acs.analchem.6c05065",
+      "title": "Energy-Partition-Engineered Tri-Signal LFIA with Machine Learning Decoding for Ultrasensitive Detection of T-2 and AFB1",
+      "authors": [
+        "Xueying Li",
+        "Kehan Shi",
+        "Qi Shen",
+        "Yue Zhang",
+        "Li Wang",
+        "Yuting Zhuang"
+      ],
+      "date": "2026-12-04",
+      "year": 2026,
+      "journal": "Analytical Chemistry",
+      "url": "https://doi.org/10.1021/acs.analchem.6c05065",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-05",
+      "openalex_id": "https://openalex.org/W7242644087",
+      "domain": "Chemical hazards",
+      "application": "Laboratory testing",
+      "data_type": "Text & reports",
+      "ai_method": "Classical machine learning",
+      "ai_family": "Machine learning (ML)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.84,
+        "reason": "Keyword evidence: 4 food-safety signals, 1 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
     {
       "id": "doi:10.24867/jpe-2026-02-001",
       "doi": "10.24867/jpe-2026-02-001",
@@ -117,6 +151,37 @@
         "status": "automated_candidate",
         "confidence": 0.97,
         "reason": "Keyword evidence: 4 food-safety signals, 2 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.31130/ud-jst.2026.24(11a).530e",
+      "doi": "10.31130/ud-jst.2026.24(11a).530e",
+      "title": "Concentration prediction of pesticide residues in vegetables using visible and near - infrared spectroscopy combined with transformer architecture",
+      "authors": [
+        "Nguyen Huy Tuong",
+        "Nguyen Doan Hieu",
+        "Phạm Minh Tuấn"
+      ],
+      "date": "2026-11-30",
+      "year": 2026,
+      "journal": "The University of Danang - Journal of Science and Technology",
+      "url": "https://doi.org/10.31130/ud-jst.2026.24(11a).530e",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-05",
+      "openalex_id": "https://openalex.org/W7242646999",
+      "domain": "Chemical hazards",
+      "application": "Laboratory testing",
+      "data_type": "Spectroscopy",
+      "ai_method": "Deep learning",
+      "ai_family": "Deep learning (DL)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.97,
+        "reason": "Keyword evidence: 2 food-safety signals, 3 AI signals. Heuristic output requires validation.",
         "classification_method": "heuristic"
       }
     },
@@ -21647,6 +21712,40 @@
         "status": "automated_candidate",
         "confidence": 0.97,
         "reason": "Keyword evidence: 2 food-safety signals, 3 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.31635/ccschem.025.202506651",
+      "doi": "10.31635/ccschem.025.202506651",
+      "title": "Surface-Enhanced Raman Spectroscopy for Detection of Bacterial Biological Warfare Agents: A Review",
+      "authors": [
+        "Pengwei Duan",
+        "Xiao Xia Han",
+        "Bing Zhao",
+        "Hidetoshi Sato",
+        "Yukihiro Ozaki",
+        "Weidong Ruan"
+      ],
+      "date": "2025-11-18",
+      "year": 2025,
+      "journal": "CCS Chemistry",
+      "url": "https://doi.org/10.31635/ccschem.025.202506651",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-05",
+      "openalex_id": "https://openalex.org/W4416331836",
+      "domain": "Microbiological hazards",
+      "application": "Methods & perspectives",
+      "data_type": "Spectroscopy",
+      "ai_method": "Review / synthesis",
+      "ai_family": "Other / mixed",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.84,
+        "reason": "Keyword evidence: 2 food-safety signals, 2 AI signals. Heuristic output requires validation.",
         "classification_method": "heuristic"
       }
     },
