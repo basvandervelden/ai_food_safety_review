@@ -2471,6 +2471,13 @@
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
   {
+    "id": "doi:10.55041/ijsrem.eticdi033",
+    "title": "Nourish Connect: An AI-Assisted Web Platform for Food Donation and Redistribution",
+    "doi": "10.55041/ijsrem.eticdi033",
+    "score": 0.48,
+    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
+  },
+  {
     "id": "doi:10.5281/zenodo.23212452",
     "title": "Paying for Nutrition: A Mechanism-Design Approach to the Nutrient Density Standard",
     "doi": "10.5281/zenodo.23212452",
