@@ -2,22 +2,22 @@
   "meta": {
     "mode": "automated_candidates",
     "title": "Living AI for Food Safety",
-    "updated_at": "2026-12-07T19:40:31Z",
+    "updated_at": "2026-12-08T18:32:00Z",
     "note": "Automated candidate evidence map; not a validated systematic review. Publication-date search may miss delayed indexing.",
     "original_review_doi": "10.1038/s41538-026-00925-1",
     "source": "OpenAlex title/abstract search + optional LLM classification",
-    "retrieved": 4084,
-    "new_candidates": 0,
+    "retrieved": 4090,
+    "new_candidates": 1,
     "review_queue": 355,
     "lookback_days": null,
     "search_start": "2024-01-01",
-    "search_end": "2026-12-07",
+    "search_end": "2026-12-08",
     "max_pages": 20,
     "search_progress": {
       "status": "completed",
       "signature": "adff9f6a16d684ab",
       "calls_this_run": 106,
-      "last_checked": "2026-12-07",
+      "last_checked": "2026-12-08",
       "coverage_warnings": []
     },
     "query_count": 19,
@@ -325,6 +325,35 @@
         "status": "automated_candidate",
         "confidence": 0.97,
         "reason": "Keyword evidence: 2 food-safety signals, 3 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.65579/31075037.0194",
+      "doi": "10.65579/31075037.0194",
+      "title": "AI-Integrated Analytical Chemistry for High-Precision Detection of Environmental Contaminants",
+      "authors": [
+        "Pankaj Madhukar Mansute"
+      ],
+      "date": "2026-11-25",
+      "year": 2026,
+      "journal": "International Journal of Integrated Research and Practice",
+      "url": "https://doi.org/10.65579/31075037.0194",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-08",
+      "openalex_id": "https://openalex.org/W7247641025",
+      "domain": "Chemical hazards",
+      "application": "Risk forecasting",
+      "data_type": "Mass spectrometry",
+      "ai_method": "Deep learning",
+      "ai_family": "Deep learning (DL)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.97,
+        "reason": "Keyword evidence: 3 food-safety signals, 5 AI signals. Heuristic output requires validation.",
         "classification_method": "heuristic"
       }
     },
