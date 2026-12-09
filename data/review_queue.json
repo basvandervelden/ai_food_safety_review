@@ -2443,6 +2443,13 @@
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
   {
+    "id": "doi:10.60036/gyqgv271",
+    "title": "State propaganda or algorithmic oracle? Grok in Indonesia’s free-meal debate",
+    "doi": "10.60036/gyqgv271",
+    "score": 0.48,
+    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
+  },
+  {
     "id": "doi:10.1016/j.fufo.2026.101152",
     "title": "Natural language processing in food safety research",
     "doi": "10.1016/j.fufo.2026.101152",
@@ -2474,6 +2481,13 @@
     "id": "doi:10.55041/ijsrem.eticdi033",
     "title": "Nourish Connect: An AI-Assisted Web Platform for Food Donation and Redistribution",
     "doi": "10.55041/ijsrem.eticdi033",
+    "score": 0.48,
+    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
+  },
+  {
+    "id": "doi:10.46756/001c.175510",
+    "title": "Exploring How Best to Communicate About Food Safety With Ethnic Minority Groups",
+    "doi": "10.46756/001c.175510",
     "score": 0.48,
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
