@@ -14,7 +14,7 @@ try:
 except ImportError:
     import fulltext_sources as sources
 
-ORDER = ("plos_xml", "pmc_native", "openalex", "europe_pmc", "openalex_location", "unpaywall")
+ORDER = ("plos_xml", "pmc_native", "openalex", "europe_pmc", "openalex_location", "publisher_landing", "unpaywall")
 # A publisher-confirmed CC-BY article with explicit Methods and Results.
 POSITIVE_CONTROL = {"doi": "10.1371/journal.pone.0185809"}
 
@@ -43,7 +43,7 @@ def run(records, config, routes=ORDER, workers=1):
                 "license": result.get("license"), "reason": result.get("detail"),
                 "copy_listed": result.get("discovered"),
                 "processing_allowed": result.get("processing_allowed"),
-                "body_retrieved": status == "ok",
+                "body_retrieved": status in {"ok", "retrieved_needs_parsing"},
                 "section_state": result.get("section_state"),
                 "methods_detected": detected.get("methods"), "results_detected": detected.get("results"),
                 "methods_and_results": bool(detected) and all(detected.values()),

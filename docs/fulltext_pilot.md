@@ -16,3 +16,11 @@ probe always tries Europe PMC, uses the existing OpenAlex secret only if it can
 verify free budget with enough headroom and no prepaid balance, and starts a loopback GROBID service for the direct open-PDF route, regardless of whether an optional Unpaywall contact is configured. A missing
 secret or unverified free allowance is recorded as unavailable configuration,
 not as missing article content. Do not enable automatic paid usage.
+
+The public landing-page route checks an exact DOI, explicit permission, and
+a single article PDF on supported publisher/repository hosts. If TEI does not
+retain identifiable sections, it can check a local Poppler layout extraction
+with the DOI present in the PDF. A login or subscription is never required;
+unsupported platforms and blocked requests are reported, not bypassed. The
+QUB landing adapter can be blocked even when a manually discovered repository
+PDF is open. Manually supplied URLs are not used in automatic yield estimates.

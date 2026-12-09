@@ -265,3 +265,48 @@ class SourceTests(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 
+
+
+class PublisherLandingTests(unittest.TestCase):
+    def setUp(self):
+        self.doi = "10.22214/ijraset.2026.83998"
+        self.record = {"doi": self.doi, "title": "HealthAware: Smart Food and Expiry Manager"}
+        self.page = f"""<p>DOI Link: <a href="https://doi.org/{self.doi}">{self.doi}</a>
+        <div id="copyright"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a></div>
+        <a href="/best-journal/healthaware-">Download paper</a>""".encode()
+
+    @patch.object(adapters, "_layout_sections")
+    @patch.object(adapters, "_read")
+    def test_publisher_landing_requires_doi_and_finds_non_pdf_suffix(self, read, layout):
+        read.side_effect = [self.page, b"%PDF-1.6 fake"]
+        layout.return_value = {"Methodology": METHOD, "Results and discussion": RESULT}
+        row = adapters.fetch_publisher_landing(self.record, {})
+        self.assertEqual((row["status"], row["format"]), ("ok", "pdf_layout"))
+        self.assertTrue(row["processing_allowed"])
+        self.assertIn("/best-journal/healthaware-", read.call_args.args[0])
+        self.assertEqual(layout.call_args.args[1], self.doi)
+
+    @patch.object(adapters, "_read")
+    def test_landing_doi_license_and_host_validation(self, read):
+        for page, status in (
+            (self.page.replace(b"83998", b"83997"), "invalid_content"),
+            (self.page.replace(b"/by/4.0", b"/by-nc/4.0"), "disallowed"),
+            (self.page.replace(b'href="/best-journal/', b'href="https://elsewhere.test/best-journal/'), "unavailable"),
+        ):
+            read.reset_mock()
+            read.side_effect = [page]
+            self.assertEqual(adapters.fetch_publisher_landing(self.record, {})["status"], status)
+            self.assertEqual(read.call_count, 1)
+
+    @patch.object(adapters, "_layout_sections", return_value={"Results": RESULT})
+    @patch.object(adapters, "_read")
+    def test_repository_landing_uses_licensed_exact_openalex_location(self, read, _layout):
+        record = {"doi": "10.1000/a.b", "openalex_id": "W123"}
+        info = {**ALEX, "locations": [{"is_oa": True, "license": "cc-by",
+                                      "landing_page_url": "https://pure.qub.ac.uk/en/publications/title/"}]}
+        html = b'<meta name="citation_doi" content="10.1000/a.b"><meta name="citation_pdf_url" content="https://pureadmin.qub.ac.uk/ws/portalfiles/portal/123/manuscript.pdf">'
+        read.side_effect = [encoded(info), html, b"%PDF-1.6 fake"]
+        row = adapters.fetch_publisher_landing(record, {})
+        self.assertEqual(row["section_state"], "manual_review")
+        self.assertTrue(row["processing_allowed"])
+        self.assertIn("pureadmin.qub.ac.uk/", read.call_args.args[0])

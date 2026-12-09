@@ -2,17 +2,21 @@
 
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
 import ipaddress
 import json
 import random
 import re
 import socket
+import shutil
+import subprocess
+import tempfile
 import time
 from threading import Lock
 import uuid
 import xml.etree.ElementTree as ET
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode, urlsplit, urlunsplit
+from urllib.parse import quote, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 USER_AGENT = "LivingFoodSafetyReviewPilot/1.0"
@@ -75,12 +79,22 @@ def _public_https(url):
             raise _Disallowed("download_url_not_public_https")
 
 
+def _trusted_https(url, hosts):
+    u = urlsplit(url)
+    if (u.scheme != "https" or u.hostname not in hosts or u.username or u.password
+            or u.port not in (443, None)):
+        raise _Disallowed("outside_trusted_landing_hosts")
+
+
 class _Redirects(HTTPRedirectHandler):
-    def __init__(self, public):
+    def __init__(self, public, trusted_hosts=None):
         self.public = public
+        self.trusted_hosts = trusted_hosts
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        if self.public:
+        if self.trusted_hosts is not None:
+            _trusted_https(newurl, self.trusted_hosts)
+        elif self.public:
             _public_https(newurl)
         elif urlsplit(req.full_url).hostname in {"api.openalex.org", "content.openalex.org"}:
             target = urlsplit(newurl)
@@ -97,11 +111,13 @@ class _Redirects(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def _read(url, *, data=None, headers=None, public=False, timeout=18):
-    if public:
+def _read(url, *, data=None, headers=None, public=False, timeout=18, trusted_hosts=None):
+    if trusted_hosts is not None:
+        _trusted_https(url, trusted_hosts)
+    elif public:
         _public_https(url)
     req = Request(url, data=data, headers={"User-Agent": USER_AGENT, **(headers or {})})
-    with build_opener(_Redirects(public)).open(req, timeout=timeout) as response:
+    with build_opener(_Redirects(public, trusted_hosts)).open(req, timeout=timeout) as response:
         payload = response.read(BYTE_LIMIT + 1)
     if len(payload) > BYTE_LIMIT:
         raise _Invalid("response_too_large")
@@ -586,3 +602,165 @@ def fetch_pmc_native(record, config):
 
 def fetch_plos_xml(record, config):
     return _run("plos_xml", record, config, _plos_xml)
+
+
+class _LandingHTML(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.dois, self.links, self.licenses = set(), [], []
+        self._block, self._level = None, 0
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "meta":
+            key = (attrs.get("name") or attrs.get("property") or "").lower()
+            value = attrs.get("content") or ""
+            if key in {"citation_doi", "dc.identifier", "dc.identifier.doi"} and _doi(value).startswith("10."):
+                self.dois.add(_doi(value))
+            elif key in {"citation_pdf_url", "eprints.document_url"}:
+                self.links.append(value)
+        if tag == "div":
+            if self._block:
+                self._level += 1
+            elif attrs.get("id") == "copyright":
+                self._block, self._level = "copyright", 1
+        if tag == "a":
+            href = attrs.get("href") or ""
+            if href.startswith(("https://doi.org/", "http://dx.doi.org/")):
+                self.dois.add(_doi(href))
+            if self._block == "copyright" or "license" in (attrs.get("rel") or "").split():
+                self.licenses.append(href)
+            if "document-link" in (attrs.get("class") or "").split() or (
+                    ".pdf" in href.lower() or "/best-journal/" in href.lower()):
+                self.links.append(href)
+
+    def handle_endtag(self, tag):
+        if tag == "div" and self._block:
+            self._level -= 1
+            if not self._level:
+                self._block = None
+
+
+def _layout_sections(pdf, doi):
+    if not shutil.which("pdftotext") or not pdf[:1024].lstrip().startswith(b"%PDF-"):
+        return {}
+    with tempfile.TemporaryDirectory() as work:
+        result = subprocess.run(["pdftotext", "-layout", "-", "-"], input=pdf, cwd=work,
+                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=20)
+    if result.returncode or len(result.stdout) > BYTE_LIMIT:
+        return {}
+    text = result.stdout.decode("utf-8", "replace")
+    early_dois = set(re.findall(r"10\.\d{4,9}/[a-z0-9._;()/:-]+", text[:2400].casefold()))
+    if doi not in {x.rstrip(".;)") for x in early_dois}:
+        return {}
+    heading = re.compile(
+        r"^(?:[IVX]+[. ]+|\d+(?:\.\d+)*[. ]+)?(materials? and methods?|methods?|methodology|"
+        r"experimental(?: section| design)?|results(?: and discussion)?|findings|conclusions?|"
+        r"introduction|references|discussion)\s*[:.]?\s*$", re.I
+    )
+    sections, name = {}, None
+    for line in text.splitlines():
+        if match := heading.match(line.strip()):
+            name = match.group(1).capitalize()
+        elif name and name != "References":
+            sections.setdefault(name, []).append(line.strip())
+    return {key: "\n".join(lines) for key, lines in sections.items() if any(lines)}
+
+
+def _structured_landing_pdf(blob, doi, config, result):
+    if not blob[:1024].lstrip().startswith(b"%PDF-"):
+        raise _Invalid("landing_link_not_pdf")
+    local = _grobid_url(config)
+    sections = {}
+    if local:
+        try:
+            sections, _ = _sections(_grobid(blob, local), "tei", doi, result=result,
+                                    allow_missing_tei_doi=True)
+        except _Invalid as exc:
+            if str(exc) == "article_doi_missing_or_mismatched":
+                raise
+        except (ET.ParseError, OSError):
+            pass
+    if not sections or not all(usable_sections(sections).values()):
+        try:
+            layout = _layout_sections(blob, doi)
+        except (OSError, subprocess.TimeoutExpired):
+            layout = {}
+        if layout and (not sections or all(usable_sections(layout).values())):
+            sections = layout
+            result.update(format="pdf_layout", identity_basis="exact_doi_in_pdf")
+    if not sections:
+        # Count a verified publisher file separately from extractable sections.
+        result.update(status="retrieved_needs_parsing", section_state="manual_review")
+        return
+    _parsed(result, sections)
+
+
+def _publisher_landing(record, config, result):
+    doi = result["doi"]
+    if doi.startswith("10.22214/ijraset."):
+        title = record.get("title") or ""
+        slug = re.sub(r"[^a-z0-9]+", "-", title.casefold()).strip("-")
+        if not slug or len(slug) > 180:
+            raise _Unavailable("missing_publisher_slug")
+        pages = [("https://www.ijraset.com/research-paper/" + slug, None)]
+        trusted = {"ijraset.com", "www.ijraset.com"}
+    else:
+        info, _ = _openalex_metadata(record, config, result)
+        pages = []
+        for location in info.get("locations") or []:
+            link = location.get("landing_page_url") or ""
+            u = urlsplit(link)
+            if location.get("is_oa") and u.hostname == "pure.qub.ac.uk" and u.path.startswith("/en/publications/"):
+                pages.append((link, _license(location.get("license"))))
+        trusted = {"pure.qub.ac.uk", "pureadmin.qub.ac.uk"}
+    if not pages:
+        raise _Unavailable("no_supported_publisher_or_repository_landing")
+    deferred = None
+    for page, source_license in dict.fromkeys(pages):
+        try:
+            parser = _LandingHTML()
+            parser.feed(_read(page, trusted_hosts=trusted).decode("utf-8", "replace"))
+            if doi not in parser.dois:
+                raise _Invalid("landing_identity_not_verified")
+            links = []
+            for value in parser.links:
+                link = urljoin(page, value)
+                u = urlsplit(link)
+                if u.scheme != "https" or u.hostname not in trusted or u.username or u.password:
+                    continue
+                if doi.startswith("10.22214/") and not u.path.startswith("/best-journal/"):
+                    continue
+                if not doi.startswith("10.22214/") and not (
+                        "/portalfiles/portal/" in u.path and u.path.lower().endswith(".pdf")):
+                    continue
+                links.append(link)
+            links = list(dict.fromkeys(links))
+            if not links:
+                raise _Unavailable("landing_has_no_verified_pdf_link")
+            if len(links) != 1:
+                raise _Invalid("landing_pdf_identity_ambiguous")
+            result["discovered"] = True
+            options = {_license(v) for v in parser.licenses} - {None}
+            if source_license:
+                options.add(source_license)
+            if len(options) != 1 or not options.issubset(LICENSES):
+                raise _Disallowed("landing_license_not_verifiably_permitted")
+            name = next(iter(options))
+            for link in links:
+                try:
+                    blob = _read(link, trusted_hosts=trusted)
+                    result.update(format="pdf_to_tei", url=_url_without_query(link),
+                                  processing_allowed=True, license=name,
+                                  license_basis="verified_open_landing")
+                    _structured_landing_pdf(blob, doi, config, result)
+                    return
+                except (HTTPError, URLError, OSError, _Invalid, _Disallowed) as exc:
+                    deferred = exc
+        except (HTTPError, URLError, OSError, _Invalid, _Disallowed, _Unavailable) as exc:
+            deferred = exc
+    raise deferred or _Unavailable("no_verified_landing_pdf")
+
+
+def fetch_publisher_landing(record, config):
+    return _run("publisher_landing", record, config, _publisher_landing)
