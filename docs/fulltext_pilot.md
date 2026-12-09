@@ -24,3 +24,6 @@ with the DOI present in the PDF. A login or subscription is never required;
 unsupported platforms and blocked requests are reported, not bypassed. The
 QUB landing adapter can be blocked even when a manually discovered repository
 PDF is open. Manually supplied URLs are not used in automatic yield estimates.
+If a QUB landing page rejects the request, an exact DOI and repository
+instance match between OpenAlex and OpenAIRE can identify the open manuscript
+without overriding that denial or visiting authenticated pages.

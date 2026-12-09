@@ -696,6 +696,41 @@ def _structured_landing_pdf(blob, doi, config, result):
     _parsed(result, sections)
 
 
+def _as_list(value):
+    return value if isinstance(value, list) else [value] if isinstance(value, dict) else []
+
+
+def _qub_openaire_pdf(doi, pages):
+    """Match the same exact-DOI, explicitly licensed repository instance."""
+    licensed = {page.rstrip("/"): license_name for page, license_name in pages
+                if license_name in LICENSES}
+    if not licensed:
+        return None
+    data = _json("https://api.openaire.eu/search/publications?" + urlencode({
+        "doi": doi, "format": "json", "size": 5,
+    }))
+    items = ((data.get("response") or {}).get("results") or {}).get("result")
+    urls = set()
+    for item in _as_list(items):
+        entity = ((item.get("metadata") or {}).get("oaf:entity") or {}).get("oaf:result") or {}
+        ids = {_doi(x.get("$")) for x in _as_list(entity.get("pid")) if x.get("@classid") == "doi"}
+        if ids != {doi}:
+            continue
+        for inst in _as_list((entity.get("children") or {}).get("instance")):
+            if (inst.get("accessright") or {}).get("@classid") != "OPEN":
+                continue
+            links = {x.get("$", "") for x in _as_list(inst.get("url"))}
+            match = {licensed[url.rstrip("/")] for url in links if url.rstrip("/") in licensed}
+            if len(match) != 1:
+                continue
+            for link in links:
+                u = urlsplit(link)
+                if (u.scheme == "https" and u.hostname == "pureadmin.qub.ac.uk"
+                        and re.fullmatch(r"/ws/(?:files|portalfiles/portal)/[0-9]+/[^/]+\.pdf", u.path, re.I)):
+                    urls.add((link, next(iter(match))))
+    return next(iter(urls)) if len(urls) == 1 else None
+
+
 def _publisher_landing(record, config, result):
     doi = result["doi"]
     if doi.startswith("10.22214/ijraset."):
@@ -759,6 +794,16 @@ def _publisher_landing(record, config, result):
                     deferred = exc
         except (HTTPError, URLError, OSError, _Invalid, _Disallowed, _Unavailable) as exc:
             deferred = exc
+    if trusted == {"pure.qub.ac.uk", "pureadmin.qub.ac.uk"}:
+        match = _qub_openaire_pdf(doi, pages)
+        if match:
+            link, name = match
+            blob = _read(link, trusted_hosts=trusted)
+            result.update(discovered=True, processing_allowed=True, license=name,
+                          format="pdf_to_tei", url=_url_without_query(link),
+                          license_basis="cross_matched_qub_repository_metadata")
+            _structured_landing_pdf(blob, doi, config, result)
+            return
     raise deferred or _Unavailable("no_verified_landing_pdf")
 
 

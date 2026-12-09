@@ -310,3 +310,28 @@ class PublisherLandingTests(unittest.TestCase):
         self.assertEqual(row["section_state"], "manual_review")
         self.assertTrue(row["processing_allowed"])
         self.assertIn("pureadmin.qub.ac.uk/", read.call_args.args[0])
+
+    @patch.object(adapters, "_layout_sections", return_value={"Results": RESULT})
+    @patch.object(adapters, "_read")
+    def test_qub_openaire_fallback_requires_the_same_open_repository_instance(self, read, _layout):
+        record = {"doi": "10.1000/a.b", "openalex_id": "W123"}
+        landing = "https://pure.qub.ac.uk/en/publications/title/"
+        pdf = "https://pureadmin.qub.ac.uk/ws/files/123/manuscript.pdf"
+        info = {**ALEX, "locations": [{"is_oa": True, "license": "cc-by",
+                                      "landing_page_url": landing}]}
+        result = {"pid": [{"@classid": "doi", "$": "10.1000/a.b"}],
+                  "children": {"instance": [{"accessright": {"@classid": "OPEN"},
+                                              "url": [{"$": landing}, {"$": pdf}]}]}}
+        oa = {"response": {"results": {"result": [
+            {"metadata": {"oaf:entity": {"oaf:result": result}}}]}}}
+        blocked = HTTPError(landing, 403, "Forbidden", {}, None)
+        read.side_effect = [encoded(info), blocked, encoded(oa), b"%PDF-1.6 fake"]
+        row = adapters.fetch_publisher_landing(record, {})
+        self.assertEqual(row["status"], "ok", row)
+        self.assertEqual(row["license_basis"], "cross_matched_qub_repository_metadata")
+        self.assertEqual(read.call_args.args[0], pdf)
+        result["children"]["instance"][0]["url"] = [{"$": pdf}]
+        read.reset_mock()
+        read.side_effect = [encoded(info), blocked, encoded(oa)]
+        self.assertEqual(adapters.fetch_publisher_landing(record, {})["detail"], "http_403")
+        self.assertEqual(read.call_count, 3)
