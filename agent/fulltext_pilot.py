@@ -6,6 +6,8 @@ import json
 import os
 from pathlib import Path
 import random
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
 try:
     from . import fulltext_sources as sources
@@ -58,11 +60,29 @@ def run(records, config, routes=ORDER, workers=1):
         seen |= usable
     return {"records_n": len(rows), "usable_across_routes_n": len(seen), "route_order": list(routes), "by_route": summary, "records": rows}
 
+def free_openalex_budget(api_key, limit):
+    """Fail closed: test only on a verified free balance, with headroom."""
+    try:
+        url = "https://api.openalex.org/rate-limit?" + urlencode({"api_key": api_key})
+        with urlopen(url, timeout=8) as response:
+            rates = json.load(response)["rate_limit"]
+        costs = rates["endpoint_costs_usd"]
+        file_costs = [float(value) for name, value in costs.items()
+                      if "content" in name.lower() or "download" in name.lower()]
+        if not file_costs or not all(0 < n <= 0.02 for n in file_costs):
+            return False
+        return (float(rates["prepaid_balance_usd"]) == 0
+                and float(rates["daily_budget_usd"]) == 1
+                and float(rates["daily_remaining_usd"]) >= 2 * limit * max(file_costs) + 0.20)
+    except (OSError, KeyError, TypeError, ValueError):
+        return False
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=Path("data/papers.json"))
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--seed", type=int, default=20261209)
+    parser.add_argument("--free-only", action="store_true", help="Skip metered OpenAlex content unless free-only budget is verified")
     parser.add_argument("--route", action="append", choices=ORDER)
     parser.add_argument("--output", type=Path, default=Path("output/fulltext-pilot/report.json"))
     args = parser.parse_args()
@@ -72,7 +92,12 @@ def main():
     except ValueError as exc:
         parser.error(str(exc))
     config = {"api_key": os.getenv("OPENALEX_API_KEY", ""), "email": os.getenv("UNPAYWALL_EMAIL", ""), "grobid_url": os.getenv("GROBID_URL", "")}
+    verify_budget = args.free_only and "openalex" in routes and bool(config["api_key"])
+    budget_status = ("verified" if free_openalex_budget(config["api_key"], args.limit) else "not_verified") if verify_budget else "not_checked"
+    if budget_status == "not_verified":
+        config["api_key"] = ""
     report = run(records, config, routes, workers=3)
+    report["openalex_free_budget"] = budget_status
     report["sample_seed"] = args.seed
     report["input"] = args.input.name
     args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -11,9 +11,10 @@ Configuration: provide an existing `OPENALEX_API_KEY` for cached OpenAlex conten
 
 The JSON report distinguishes retrievable full text from a conservative Methods-and-Results heading check, and calculates marginal yield in the order OpenAlex, Europe PMC, Unpaywall. The heading check is not a validation of extraction quality: manually inspect sections and important tables before relying on them. Missing configuration, network errors, unavailable content and rights restrictions are distinct outcomes; do not interpret those as irrelevant papers.
 
-The branch workflow runs mocked route tests and a credential-free Europe PMC
-probe on push. Its manual all-route option
-uses a loopback-only GROBID service; in GitHub it requires applicable repository
-secrets, and may only be triggered once GitHub recognizes the workflow on the
-default branch. Confirm the OpenAlex daily free balance before running the live
-option: cached file downloads are metered. Do not enable automatic paid usage.
+The branch workflow runs mocked route tests and a live probe on push. The live
+probe always tries Europe PMC, uses the existing OpenAlex secret only if it can
+verify free budget with enough headroom and no prepaid balance, and starts a
+loopback GROBID service when the Unpaywall email secret is configured. A missing
+secret or unverified free allowance is recorded as unavailable configuration,
+not as missing article content. A manual workflow run can also request GROBID
+for OpenAlex PDFs. Do not enable automatic paid usage.

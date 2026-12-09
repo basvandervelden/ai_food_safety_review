@@ -28,21 +28,21 @@ jobs:
           python-version: '3.12'
       - name: Test full-text routes and reporting
         run: python -m unittest discover -s tests -p 'test_fulltext*.py' -v
-      - name: Probe Europe PMC on the 20-DOI sample without credentials
-        if: ${{ ! inputs.live_routes }}
-        run: python -m agent.fulltext_pilot --limit 20 --seed 20261209 --route europe_pmc
-      - name: Start a local CPU-only GROBID parser
-        if: inputs.live_routes
+      - name: Start a local CPU-only GROBID parser when configured
+        env:
+          UNPAYWALL_EMAIL: ${{ secrets.UNPAYWALL_EMAIL }}
         run: |
+          if [ -z "$UNPAYWALL_EMAIL" ] && [ "${{ inputs.live_routes }}" != "true" ]; then
+            exit 0
+          fi
           docker run -d --rm --name grobid-pilot --init --ulimit core=0 -p 127.0.0.1:8070:8070 grobid/grobid:0.9.1-crf
           curl --retry 20 --retry-delay 4 --retry-all-errors --max-time 5 --fail --silent --show-error http://127.0.0.1:8070/api/isalive
+          echo "GROBID_URL=http://127.0.0.1:8070" >> "$GITHUB_ENV"
       - name: Compare live retrieval on the same 20 DOIs
-        if: inputs.live_routes
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           UNPAYWALL_EMAIL: ${{ secrets.UNPAYWALL_EMAIL }}
-          GROBID_URL: http://127.0.0.1:8070
-        run: python -m agent.fulltext_pilot --limit 20 --seed 20261209
+        run: python -m agent.fulltext_pilot --limit 20 --seed 20261209 --free-only
       - uses: actions/upload-artifact@v4
         with:
           name: fulltext-pilot-metadata

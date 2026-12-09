@@ -1,6 +1,8 @@
 import unittest
+from io import BytesIO
+import json
 from unittest.mock import patch
-from agent.fulltext_pilot import run, select_records
+from agent.fulltext_pilot import free_openalex_budget, run, select_records
 
 class PilotTest(unittest.TestCase):
     def test_select_deduplicates_and_excludes_baseline(self):
@@ -27,3 +29,18 @@ class PilotTest(unittest.TestCase):
         self.assertEqual(result["by_route"]["europe_pmc"]["additional_usable_n"], 1)
         self.assertEqual(result["usable_across_routes_n"], 2)
         self.assertNotIn("not for export", str(result))
+
+    def test_budget_fails_closed_for_prepaid_unverified_or_low_balance(self):
+        def rates(**kwargs):
+            defaults = {
+                "endpoint_costs_usd": {"content": 0.01}, "prepaid_balance_usd": 0,
+                "daily_budget_usd": 1, "daily_remaining_usd": 0.72,
+            }
+            return BytesIO(json.dumps({"rate_limit": {**defaults, **kwargs}}).encode())
+
+        with patch("agent.fulltext_pilot.urlopen", return_value=rates()):
+            self.assertTrue(free_openalex_budget("example_key", 20))
+        for case in ({"prepaid_balance_usd": 2}, {"daily_remaining_usd": 0.25},
+                     {"endpoint_costs_usd": {}}, {"daily_budget_usd": 5}):
+            with patch("agent.fulltext_pilot.urlopen", return_value=rates(**case)):
+                self.assertFalse(free_openalex_budget("example_key", 20))
