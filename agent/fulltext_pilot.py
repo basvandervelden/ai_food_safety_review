@@ -1,6 +1,7 @@
 """Small, read-only benchmark of open full-text routes."""
 import argparse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
@@ -24,9 +25,8 @@ def select_records(raw, limit, seed):
         raise ValueError(f"limit must be between 1 and {min(30, len(population))}")
     return random.Random(seed).sample(population, limit)
 
-def run(records, config, routes=ORDER):
-    rows = []
-    for record in records:
+def run(records, config, routes=ORDER, workers=1):
+    def evaluate(record):
         results = []
         for source in routes:
             result = getattr(sources, f"fetch_{source}")(record, config)
@@ -37,7 +37,13 @@ def run(records, config, routes=ORDER):
                 "license": result.get("license"), "reason": result.get("detail"),
                 "methods_and_results": bool(status == "ok" and all(sources.usable_sections(result.get("sections") or {}).values())),
             })
-        rows.append({"doi": record["doi"], "results": results})
+        return {"doi": record["doi"], "results": results}
+
+    if workers == 1:
+        rows = [evaluate(record) for record in records]
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            rows = list(pool.map(evaluate, records))
     seen = set()
     summary = {}
     for source in routes:
@@ -66,7 +72,7 @@ def main():
     except ValueError as exc:
         parser.error(str(exc))
     config = {"api_key": os.getenv("OPENALEX_API_KEY", ""), "email": os.getenv("UNPAYWALL_EMAIL", ""), "grobid_url": os.getenv("GROBID_URL", "")}
-    report = run(records, config, routes)
+    report = run(records, config, routes, workers=3)
     report["sample_seed"] = args.seed
     report["input"] = args.input.name
     args.output.parent.mkdir(parents=True, exist_ok=True)

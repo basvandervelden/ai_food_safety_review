@@ -11,7 +11,8 @@ Configuration: provide an existing `OPENALEX_API_KEY` for cached OpenAlex conten
 
 The JSON report distinguishes retrievable full text from a conservative Methods-and-Results heading check, and calculates marginal yield in the order OpenAlex, Europe PMC, Unpaywall. The heading check is not a validation of extraction quality: manually inspect sections and important tables before relying on them. Missing configuration, network errors, unavailable content and rights restrictions are distinct outcomes; do not interpret those as irrelevant papers.
 
-The branch workflow runs mocked route tests by default. Its manual live option
+The branch workflow runs mocked route tests and a credential-free Europe PMC
+probe on push. Its manual all-route option
 uses a loopback-only GROBID service; in GitHub it requires applicable repository
 secrets, and may only be triggered once GitHub recognizes the workflow on the
 default branch. Confirm the OpenAlex daily free balance before running the live

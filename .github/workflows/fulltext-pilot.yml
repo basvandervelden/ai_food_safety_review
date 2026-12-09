@@ -28,6 +28,9 @@ jobs:
           python-version: '3.12'
       - name: Test full-text routes and reporting
         run: python -m unittest discover -s tests -p 'test_fulltext*.py' -v
+      - name: Probe Europe PMC on the 20-DOI sample without credentials
+        if: ${{ ! inputs.live_routes }}
+        run: python -m agent.fulltext_pilot --limit 20 --seed 20261209 --route europe_pmc
       - name: Start a local CPU-only GROBID parser
         if: inputs.live_routes
         run: |
@@ -41,7 +44,6 @@ jobs:
           GROBID_URL: http://127.0.0.1:8070
         run: python -m agent.fulltext_pilot --limit 20 --seed 20261209
       - uses: actions/upload-artifact@v4
-        if: inputs.live_routes
         with:
           name: fulltext-pilot-metadata
           path: output/fulltext-pilot/report.json
