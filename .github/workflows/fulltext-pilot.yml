@@ -1,0 +1,48 @@
+name: Full-text retrieval pilot
+
+on:
+  push:
+    branches: [pilot/fulltext-retrieval]
+    paths:
+      - agent/fulltext_*.py
+      - tests/test_fulltext_*.py
+      - .github/workflows/fulltext-pilot.yml
+  workflow_dispatch:
+    inputs:
+      live_routes:
+        description: Run the live 20-DOI sample (requires configured access and available OpenAlex allowance)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test full-text routes and reporting
+        run: python -m unittest discover -s tests -p 'test_fulltext*.py' -v
+      - name: Start a local CPU-only GROBID parser
+        if: inputs.live_routes
+        run: |
+          docker run -d --rm --name grobid-pilot --init --ulimit core=0 -p 127.0.0.1:8070:8070 grobid/grobid:0.9.1-crf
+          curl --retry 20 --retry-delay 4 --retry-all-errors --max-time 5 --fail --silent --show-error http://127.0.0.1:8070/api/isalive
+      - name: Compare live retrieval on the same 20 DOIs
+        if: inputs.live_routes
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          UNPAYWALL_EMAIL: ${{ secrets.UNPAYWALL_EMAIL }}
+          GROBID_URL: http://127.0.0.1:8070
+        run: python -m agent.fulltext_pilot --limit 20 --seed 20261209
+      - uses: actions/upload-artifact@v4
+        if: inputs.live_routes
+        with:
+          name: fulltext-pilot-metadata
+          path: output/fulltext-pilot/report.json
+          retention-days: 7

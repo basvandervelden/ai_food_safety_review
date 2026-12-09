@@ -1,0 +1,151 @@
+"""Fixture tests for each pilot source; no service, API key, or network required."""
+
+import json
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+
+from agent import fulltext_sources as adapters
+
+RECORD = {"doi": "https://doi.org/10.1000/a.b", "openalex_id": "https://openalex.org/W123"}
+CONFIG = {"api_key": "test-key", "email": "operator@example.org",
+          "grobid_url": "http://127.0.0.1:8070"}
+METHOD = "The research protocol used repeated prospective observations. " * 3
+RESULT = "An independent held-out dataset provided the main result. " * 3
+TEI = f"""<TEI xmlns="http://www.tei-c.org/ns/1.0">
+<teiHeader><fileDesc><publicationStmt><idno type="DOI">10.1000/a.b</idno>
+</publicationStmt></fileDesc></teiHeader><text><body>
+<div><head>Methods</head><div><head>Data</head><p>{METHOD}</p></div></div>
+<div><head>Results</head><p>{RESULT}</p><table><row><cell>97</cell></row></table></div>
+</body><back><div><head>References</head><p>Not included.</p></div></back></text></TEI>""".encode()
+JATS = f"""<article xmlns:xlink="http://www.w3.org/1999/xlink">
+<front><article-meta><article-id pub-id-type="doi">10.1000/a.b</article-id>
+<permissions><license xlink:href="https://creativecommons.org/licenses/by/4.0/"/>
+</permissions></article-meta></front><body><sec><title>Materials and methods</title>
+<p>{METHOD}</p></sec><sec><title>Results and discussion</title><p>{RESULT}</p></sec>
+</body></article>""".encode()
+ALEX = {"id": "https://openalex.org/W123", "doi": "https://doi.org/10.1000/a.b",
+        "best_oa_location": {"is_oa": True, "license": "cc-by"},
+        "content_urls": {"grobid_xml": "https://content.openalex.org/works/W123.grobid-xml",
+                         "pdf": "https://content.openalex.org/works/W123.pdf"}}
+PMC = {"resultList": {"result": [{"doi": "10.1000/other", "pmcid": "PMC111",
+                                  "isOpenAccess": "Y"},
+                                 {"doi": "10.1000/a.b", "pmcid": "PMC123",
+                                  "isOpenAccess": "Y"}]}}
+UNPAY = {"doi": "10.1000/a.b", "is_oa": True,
+         "best_oa_location": {"license": "cc-by",
+                              "url_for_pdf": "https://example.org/paper.pdf?token=test"}}
+
+
+def encoded(data):
+    return json.dumps(data).encode()
+
+
+class SourceTests(unittest.TestCase):
+    @patch.object(adapters, "_read", side_effect=[encoded(ALEX), TEI])
+    def test_openalex_tei_success(self, read):
+        out = adapters.fetch_openalex(RECORD, CONFIG)
+        self.assertEqual(out["status"], "ok", out)
+        self.assertFalse("api_key" in out["url"])
+        self.assertEqual(out["format"], "tei")
+        self.assertIn("Methods / Data", out["sections"])
+        self.assertIn("97", out["sections"]["Results"])
+        self.assertNotIn("References", out["sections"])
+        self.assertEqual(adapters.usable_sections(out["sections"]), {"methods": True, "results": True})
+        self.assertIn("W123?", read.call_args_list[0].args[0])
+
+    @patch.object(adapters, "_read")
+    def test_openalex_pdf_fallback_on_invalid_tei(self, read):
+        read.side_effect = [encoded(ALEX), b"<html/>", b"%PDF-1.6\n", TEI]
+        out = adapters.fetch_openalex(RECORD, CONFIG)
+        self.assertEqual((out["status"], out["format"]), ("ok", "pdf_to_tei"), out)
+        url = read.call_args.args[0]
+        self.assertEqual(url, "http://127.0.0.1:8070/api/processFulltextDocument")
+        self.assertIn(b"%PDF-1.6", read.call_args.kwargs["data"])
+
+    @patch.object(adapters, "_read")
+    def test_openalex_rejects_non_api_host_and_doi_mismatch(self, read):
+        data = {**ALEX, "content_urls": {"grobid_xml": "https://other.example/works/W123.grobid-xml"}}
+        read.return_value = encoded(data)
+        out = adapters.fetch_openalex(RECORD, CONFIG)
+        self.assertEqual(out["status"], "invalid_content")
+        self.assertEqual(read.call_count, 1)
+        read.reset_mock()
+        read.return_value = encoded({**ALEX, "doi": "https://doi.org/10.1000/not-the-doi"})
+        out = adapters.fetch_openalex(RECORD, CONFIG)
+        self.assertEqual(out["detail"], "openalex_doi_mismatch")
+        self.assertEqual(read.call_count, 1)
+
+    @patch.object(adapters, "_read")
+    def test_openalex_conflicting_location_license_no_content(self, read):
+        read.return_value = encoded({**ALEX, "locations": [{"is_oa": True, "license": "cc-by-nc"}]})
+        out = adapters.fetch_openalex(RECORD, CONFIG)
+        self.assertEqual(out["status"], "disallowed", out)
+        self.assertEqual(read.call_count, 1)
+
+    @patch.object(adapters, "_read", side_effect=[encoded(PMC), JATS])
+    def test_europe_pmc_success(self, read):
+        out = adapters.fetch_europe_pmc(RECORD, CONFIG)
+        self.assertEqual((out["status"], out["license"]), ("ok", "cc-by"), out)
+        self.assertIn("/PMC123/", out["url"])
+        self.assertEqual(adapters.usable_sections(out["sections"]), {"methods": True, "results": True})
+
+    @patch.object(adapters, "_read")
+    def test_europe_pmc_requires_license_exact_doi_and_article_body(self, read):
+        for xml, status in (
+            (JATS.replace(b"/by/4.0/", b"/by-nc/4.0/"), "disallowed"),
+            (JATS.replace(b"10.1000/a.b", b"10.1000/about"), "invalid_content"),
+            (JATS.split(b"<body>", 1)[0] + b"</article>", "invalid_content"),
+        ):
+            with self.subTest(status=status):
+                read.side_effect = [encoded(PMC), xml]
+                out = adapters.fetch_europe_pmc(RECORD, CONFIG)
+                self.assertEqual(out["status"], status, out)
+                self.assertEqual(out["sections"], {})
+
+    @patch.object(adapters, "_read", side_effect=[encoded(UNPAY), b"%PDF-1.7\n", TEI])
+    def test_unpaywall_pdf_local_grobid(self, read):
+        out = adapters.fetch_unpaywall(RECORD, CONFIG)
+        self.assertEqual(out["status"], "ok", out)
+        self.assertEqual(out["url"], "https://example.org/paper.pdf")
+        self.assertTrue(read.call_args_list[1].kwargs["public"])
+        self.assertIn("/api/processFulltextDocument", read.call_args_list[2].args[0])
+
+    @patch.object(adapters, "_read")
+    def test_unpaywall_rejects_nonlocal_grobid_before_downloading_pdf(self, read):
+        read.return_value = encoded(UNPAY)
+        out = adapters.fetch_unpaywall(RECORD, {**CONFIG, "grobid_url": "https://other.example"})
+        self.assertEqual((out["status"], out["detail"]), ("disallowed", "grobid_must_be_loopback"))
+        self.assertEqual(read.call_count, 1)
+
+    @patch.object(adapters, "_read")
+    def test_unpaywall_mocks_do_not_treat_missing_converter_as_coverage(self, read):
+        read.return_value = encoded(UNPAY)
+        out = adapters.fetch_unpaywall(RECORD, {"email": "operator@example.org"})
+        self.assertEqual((out["status"], out["detail"]), ("needs_config", "grobid_required_for_pdf"))
+        self.assertEqual(read.call_count, 1)
+
+    @patch.object(adapters, "_read")
+    def test_unpaywall_errors_do_not_report_query_values(self, read):
+        read.side_effect = HTTPError("https://api.unpaywall.org?email=secret", 429, "", {}, None)
+        out = adapters.fetch_unpaywall(RECORD, CONFIG)
+        self.assertEqual((out["status"], out["detail"]), ("error", "http_429"))
+        self.assertNotIn("secret", str(out))
+
+    def test_public_download_rejects_private_address(self):
+        for url in ("http://example.org/p.pdf", "https://user:pw@example.org/p.pdf",
+                    "https://127.0.0.1/p.pdf", "https://[::1]/p.pdf"):
+            with self.subTest(url=url):
+                with self.assertRaises(adapters._Disallowed):
+                    adapters._public_https(url)
+
+    @patch.object(adapters, "_read")
+    def test_invalid_missing_doi_never_requests_external_data(self, read):
+        for fetch in (adapters.fetch_openalex, adapters.fetch_europe_pmc, adapters.fetch_unpaywall):
+            self.assertEqual(fetch({}, CONFIG)["detail"], "missing_or_invalid_doi")
+        read.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()
+

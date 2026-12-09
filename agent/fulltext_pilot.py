@@ -1,0 +1,77 @@
+"""Small, read-only benchmark of open full-text routes."""
+import argparse
+from collections import Counter
+import json
+import os
+from pathlib import Path
+import random
+
+try:
+    from . import fulltext_sources as sources
+except ImportError:
+    import fulltext_sources as sources
+
+ORDER = ("openalex", "europe_pmc", "unpaywall")
+
+def select_records(raw, limit, seed):
+    candidates = {}
+    for record in raw["papers"]:
+        doi = (record.get("doi") or "").strip().lower()
+        if record.get("source_group") == "automated_candidate" and doi.startswith("10."):
+            candidates.setdefault(doi, record)
+    population = [candidates[doi] for doi in sorted(candidates)]
+    if not 1 <= limit <= min(30, len(population)):
+        raise ValueError(f"limit must be between 1 and {min(30, len(population))}")
+    return random.Random(seed).sample(population, limit)
+
+def run(records, config, routes=ORDER):
+    rows = []
+    for record in records:
+        results = []
+        for source in routes:
+            result = getattr(sources, f"fetch_{source}")(record, config)
+            # Do not publish, print, or persist article text.
+            status = result.get("status", "error")
+            results.append({
+                "source": source, "status": status, "format": result.get("format"),
+                "license": result.get("license"), "reason": result.get("detail"),
+                "methods_and_results": bool(status == "ok" and all(sources.usable_sections(result.get("sections") or {}).values())),
+            })
+        rows.append({"doi": record["doi"], "results": results})
+    seen = set()
+    summary = {}
+    for source in routes:
+        outcomes = [next(x for x in row["results"] if x["source"] == source) for row in rows]
+        usable = {i for i, outcome in enumerate(outcomes) if outcome["methods_and_results"]}
+        summary[source] = {
+            "statuses": dict(Counter(x["status"] for x in outcomes)),
+            "reasons": dict(Counter(x["reason"] for x in outcomes if x["reason"])),
+            "methods_and_results_n": len(usable),
+            "additional_usable_n": len(usable - seen),
+        }
+        seen |= usable
+    return {"records_n": len(rows), "usable_across_routes_n": len(seen), "route_order": list(routes), "by_route": summary, "records": rows}
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, default=Path("data/papers.json"))
+    parser.add_argument("--limit", type=int, default=20)
+    parser.add_argument("--seed", type=int, default=20261209)
+    parser.add_argument("--route", action="append", choices=ORDER)
+    parser.add_argument("--output", type=Path, default=Path("output/fulltext-pilot/report.json"))
+    args = parser.parse_args()
+    routes = tuple(s for s in ORDER if not args.route or s in args.route)
+    try:
+        records = select_records(json.loads(args.input.read_text()), args.limit, args.seed)
+    except ValueError as exc:
+        parser.error(str(exc))
+    config = {"api_key": os.getenv("OPENALEX_API_KEY", ""), "email": os.getenv("UNPAYWALL_EMAIL", ""), "grobid_url": os.getenv("GROBID_URL", "")}
+    report = run(records, config, routes)
+    report["sample_seed"] = args.seed
+    report["input"] = args.input.name
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps({key: value for key, value in report.items() if key != "records"}, indent=2))
+
+if __name__ == "__main__":
+    main()
