@@ -14,7 +14,9 @@ try:
 except ImportError:
     import fulltext_sources as sources
 
-ORDER = ("openalex", "europe_pmc", "unpaywall")
+ORDER = ("openalex", "europe_pmc", "openalex_location", "unpaywall")
+# A publisher-confirmed CC-BY article with explicit Methods and Results.
+POSITIVE_CONTROL = {"doi": "10.1371/journal.pone.0185809"}
 
 def select_records(raw, limit, seed):
     candidates = {}
@@ -32,12 +34,20 @@ def run(records, config, routes=ORDER, workers=1):
         results = []
         for source in routes:
             result = getattr(sources, f"fetch_{source}")(record, config)
-            # Do not publish, print, or persist article text.
+            # Do not publish, print, or persist article text or section headings.
             status = result.get("status", "error")
+            sections = result.get("sections") or {}
+            detected = sources.usable_sections(sections) if status == "ok" else {}
             results.append({
                 "source": source, "status": status, "format": result.get("format"),
                 "license": result.get("license"), "reason": result.get("detail"),
-                "methods_and_results": bool(status == "ok" and all(sources.usable_sections(result.get("sections") or {}).values())),
+                "copy_listed": result.get("discovered"),
+                "processing_allowed": result.get("processing_allowed"),
+                "body_retrieved": status == "ok",
+                "section_state": result.get("section_state"),
+                "methods_detected": detected.get("methods"), "results_detected": detected.get("results"),
+                "methods_and_results": bool(detected) and all(detected.values()),
+                "retained_section_count": len(sections) if status == "ok" else None,
             })
         return {"doi": record["doi"], "results": results}
 
@@ -54,11 +64,21 @@ def run(records, config, routes=ORDER, workers=1):
         summary[source] = {
             "statuses": dict(Counter(x["status"] for x in outcomes)),
             "reasons": dict(Counter(x["reason"] for x in outcomes if x["reason"])),
+            "copy_listed_n": sum(x["copy_listed"] is True for x in outcomes),
+            "processing_allowed_n": sum(x["processing_allowed"] is True for x in outcomes),
+            "body_retrieved_n": sum(x["body_retrieved"] for x in outcomes),
+            "manual_content_review_n": sum(x["body_retrieved"] and not x["methods_and_results"]
+                                           for x in outcomes),
             "methods_and_results_n": len(usable),
             "additional_usable_n": len(usable - seen),
         }
         seen |= usable
-    return {"records_n": len(rows), "usable_across_routes_n": len(seen), "route_order": list(routes), "by_route": summary, "records": rows}
+    return {
+        "records_n": len(rows),
+        "body_retrieved_across_routes_n": sum(any(x["body_retrieved"] for x in row["results"]) for row in rows),
+        "usable_across_routes_n": len(seen),
+        "route_order": list(routes), "by_route": summary, "records": rows,
+    }
 
 def free_openalex_budget(api_key, limit):
     """Fail closed: test only on a verified free balance, with headroom."""
@@ -83,6 +103,7 @@ def main():
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--seed", type=int, default=20261209)
     parser.add_argument("--free-only", action="store_true", help="Skip metered OpenAlex content unless free-only budget is verified")
+    parser.add_argument("--positive-control", action="store_true", help="Run a known open article separately from the sample")
     parser.add_argument("--route", action="append", choices=ORDER)
     parser.add_argument("--output", type=Path, default=Path("output/fulltext-pilot/report.json"))
     args = parser.parse_args()
@@ -93,10 +114,12 @@ def main():
         parser.error(str(exc))
     config = {"api_key": os.getenv("OPENALEX_API_KEY", ""), "email": os.getenv("UNPAYWALL_EMAIL", ""), "grobid_url": os.getenv("GROBID_URL", "")}
     verify_budget = args.free_only and "openalex" in routes and bool(config["api_key"])
-    budget_status = ("verified" if free_openalex_budget(config["api_key"], args.limit) else "not_verified") if verify_budget else "not_checked"
+    budget_status = ("verified" if free_openalex_budget(config["api_key"], args.limit + int(args.positive_control)) else "not_verified") if verify_budget else "not_checked"
     if budget_status == "not_verified":
         config["api_key"] = ""
     report = run(records, config, routes, workers=3)
+    if args.positive_control:
+        report["positive_control"] = run([POSITIVE_CONTROL], config, routes)["records"][0]
     report["openalex_free_budget"] = budget_status
     report["sample_seed"] = args.seed
     report["input"] = args.input.name

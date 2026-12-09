@@ -8,11 +8,6 @@ on:
       - tests/test_fulltext_*.py
       - .github/workflows/fulltext-pilot.yml
   workflow_dispatch:
-    inputs:
-      live_routes:
-        description: Run the live 20-DOI sample (requires configured access and available OpenAlex allowance)
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -28,13 +23,10 @@ jobs:
           python-version: '3.12'
       - name: Test full-text routes and reporting
         run: python -m unittest discover -s tests -p 'test_fulltext*.py' -v
-      - name: Start a local CPU-only GROBID parser when configured
-        env:
-          UNPAYWALL_EMAIL: ${{ secrets.UNPAYWALL_EMAIL }}
+      - name: Start a local CPU-only GROBID parser
+        id: grobid
+        continue-on-error: true
         run: |
-          if [ -z "$UNPAYWALL_EMAIL" ] && [ "${{ inputs.live_routes }}" != "true" ]; then
-            exit 0
-          fi
           docker run -d --rm --name grobid-pilot --init --ulimit core=0 -p 127.0.0.1:8070:8070 grobid/grobid:0.9.1-crf
           curl --retry 20 --retry-delay 4 --retry-all-errors --max-time 5 --fail --silent --show-error http://127.0.0.1:8070/api/isalive
           echo "GROBID_URL=http://127.0.0.1:8070" >> "$GITHUB_ENV"
@@ -42,7 +34,7 @@ jobs:
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           UNPAYWALL_EMAIL: ${{ secrets.UNPAYWALL_EMAIL }}
-        run: python -m agent.fulltext_pilot --limit 20 --seed 20261209 --free-only
+        run: python -m agent.fulltext_pilot --limit 20 --seed 20261209 --free-only --positive-control
       - uses: actions/upload-artifact@v4
         with:
           name: fulltext-pilot-metadata

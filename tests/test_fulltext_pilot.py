@@ -19,7 +19,7 @@ class PilotTest(unittest.TestCase):
 
     def test_report_counts_increment_without_persisting_text(self):
         records = [{"doi": "10.1/a"}, {"doi": "10.1/b"}]
-        ok = {"status": "ok", "format": "xml", "sections": {"Methods": "not for export"}}
+        ok = {"status": "ok", "format": "xml", "discovered": True, "processing_allowed": True, "sections": {"Methods": "not for export"}}
         unavailable = {"status": "unavailable"}
         with patch("agent.fulltext_pilot.sources.fetch_openalex", side_effect=[ok, unavailable]), \
              patch("agent.fulltext_pilot.sources.fetch_europe_pmc", side_effect=[ok, ok]), \
@@ -28,6 +28,8 @@ class PilotTest(unittest.TestCase):
         self.assertEqual(result["by_route"]["europe_pmc"]["methods_and_results_n"], 2)
         self.assertEqual(result["by_route"]["europe_pmc"]["additional_usable_n"], 1)
         self.assertEqual(result["usable_across_routes_n"], 2)
+        self.assertEqual(result["body_retrieved_across_routes_n"], 2)
+        self.assertEqual(result["by_route"]["europe_pmc"]["processing_allowed_n"], 2)
         self.assertNotIn("not for export", str(result))
 
     def test_budget_fails_closed_for_prepaid_unverified_or_low_balance(self):

@@ -145,6 +145,98 @@ class SourceTests(unittest.TestCase):
             self.assertEqual(fetch({}, CONFIG)["detail"], "missing_or_invalid_doi")
         read.assert_not_called()
 
+    @patch.object(adapters, "_read")
+    def test_jats_uses_declared_section_types_and_distinguishes_manual_review(self, read):
+        xml = JATS.replace(b'<sec><title>Materials and methods</title>',
+                           b'<sec sec-type="materials-methods"><title>Preparation and acquisition</title>')
+        xml = xml.replace(b'<sec><title>Results and discussion</title>',
+                          b'<sec sec-type="results"><title>Measurements</title>')
+        read.side_effect = [encoded(PMC), xml]
+        out = adapters.fetch_europe_pmc(RECORD, CONFIG)
+        self.assertEqual((out["status"], out["section_state"]), ("ok", "ready"), out)
+        self.assertTrue(out["discovered"])
+        self.assertTrue(out["processing_allowed"])
+        read.side_effect = [encoded(PMC), xml.replace(RESULT.encode(), b"Brief text.")]
+        out = adapters.fetch_europe_pmc(RECORD, CONFIG)
+        self.assertEqual((out["status"], out["section_state"]), ("ok", "manual_review"), out)
+        self.assertTrue(out["processing_allowed"])
+
+    def test_tei_recognizes_sample_preparation_but_not_discussion_alone(self):
+        sections, _ = adapters._sections(
+            adapters._xml(TEI.replace(b"<head>Methods</head>", b"<head>2. Sample Preparation</head>")
+                             .replace(b"<head>Results</head>", b"<head>Results &amp; Discussion</head>")),
+            "tei", "10.1000/a.b",
+        )
+        self.assertEqual(adapters.usable_sections(sections), {"methods": True, "results": True})
+        self.assertEqual(adapters.usable_sections({"Discussion": RESULT, "Methods and Results": METHOD}),
+                         {"methods": False, "results": False})
+
+    @patch.object(adapters.time, "sleep")
+    @patch.object(adapters, "_read")
+    def test_europe_pmc_retries_429_once_then_preserves_no_match(self, read, sleep):
+        url = adapters.EUROPE_PMC + "/search"
+        read.side_effect = [HTTPError(url, 429, "", {"Retry-After": "1"}, None),
+                            encoded({"resultList": {"result": []}})]
+        out = adapters.fetch_europe_pmc(RECORD, CONFIG)
+        self.assertEqual((out["status"], out["detail"]), ("unavailable", "no_exact_open_pmc_match"))
+        self.assertEqual(read.call_count, 2)
+        sleep.assert_called_once_with(1.0)
+
+    @patch.object(adapters.time, "sleep")
+    @patch.object(adapters, "_read")
+    def test_europe_pmc_defers_long_retry_after_and_preserves_service_failure(self, read, sleep):
+        url = adapters.EUROPE_PMC + "/search"
+        read.side_effect = HTTPError(url, 429, "", {"Retry-After": "30"}, None)
+        out = adapters.fetch_europe_pmc(RECORD, CONFIG)
+        self.assertEqual((out["status"], out["detail"]),
+                         ("error", "europe_pmc_transient_http_429_retry_deferred"))
+        self.assertEqual(read.call_count, 1)
+        sleep.assert_not_called()
+        read.reset_mock()
+        read.side_effect = HTTPError(url, 503, "", {}, None)
+        out = adapters.fetch_europe_pmc(RECORD, CONFIG)
+        self.assertEqual((out["status"], out["detail"]), ("error", "europe_pmc_transient_http_503"))
+        self.assertEqual(read.call_count, 2)
+        sleep.assert_called_once()
+
+    @patch.object(adapters, "_read")
+    def test_openalex_location_without_key_uses_licensed_exact_pdf(self, read):
+        loc = {"is_oa": True, "license": "cc-by",
+               "pdf_url": "https://example.org/copy.pdf"}
+        read.side_effect = [encoded({**ALEX, "locations": [loc]}), b"%PDF-1.6\n",
+                            TEI.replace(b'<idno type="DOI">10.1000/a.b</idno>', b"")]
+        out = adapters.fetch_openalex_location(RECORD, {"grobid_url": CONFIG["grobid_url"]})
+        self.assertEqual((out["status"], out["section_state"]), ("ok", "ready"), out)
+        self.assertEqual(out["source"], "openalex_location")
+        self.assertEqual(out["identity_basis"], "doi_matched_source_location")
+        self.assertTrue(out["discovered"])
+        self.assertTrue(out["processing_allowed"])
+        self.assertNotIn("api_key", read.call_args_list[0].args[0])
+        self.assertTrue(read.call_args_list[1].kwargs["public"])
+
+    @patch.object(adapters, "_read")
+    def test_openalex_location_rejects_printed_doi_mismatch(self, read):
+        loc = {"is_oa": True, "license": "cc-by",
+               "pdf_url": "https://example.org/copy.pdf"}
+        read.side_effect = [encoded({**ALEX, "locations": [loc]}), b"%PDF-1.6\n",
+                            TEI.replace(b"10.1000/a.b", b"10.1000/other")]
+        out = adapters.fetch_openalex_location(RECORD, CONFIG)
+        self.assertEqual(out["status"], "invalid_content", out)
+        self.assertTrue(out["discovered"])
+        self.assertTrue(out["processing_allowed"])
+        self.assertEqual(out["sections"], {})
+
+    @patch.object(adapters, "_read")
+    def test_openalex_location_reports_copy_but_never_downloads_without_permission(self, read):
+        loc = {"is_oa": True, "license": None, "pdf_url": "https://example.org/copy.pdf"}
+        read.return_value = encoded({**ALEX, "locations": [loc]})
+        out = adapters.fetch_openalex_location(RECORD, CONFIG)
+        self.assertEqual(out["status"], "disallowed", out)
+        self.assertTrue(out["discovered"])
+        self.assertFalse(out["processing_allowed"])
+        read.assert_called_once()
+
+
 
 if __name__ == "__main__":
     unittest.main()

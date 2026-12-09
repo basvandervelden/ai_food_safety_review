@@ -1,9 +1,13 @@
 """Read-only, explicitly licensed full-text routes for the evaluation pilot."""
 
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import ipaddress
 import json
+import random
 import re
 import socket
+import time
 import uuid
 import xml.etree.ElementTree as ET
 from urllib.error import HTTPError, URLError
@@ -14,6 +18,7 @@ USER_AGENT = "LivingFoodSafetyReviewPilot/1.0"
 BYTE_LIMIT = 25 * 1024 * 1024
 EUROPE_PMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 MIN_SECTION_CHARS = 100
+EUROPE_PMC_TRANSIENT = {429, 500, 502, 503, 504}
 LICENSES = {"cc-by", "cc-by-sa", "cc0", "public-domain"}
 
 
@@ -26,6 +31,10 @@ class _Disallowed(Exception):
 
 
 class _Invalid(Exception):
+    pass
+
+
+class _Transient(Exception):
     pass
 
 
@@ -98,8 +107,44 @@ def _read(url, *, data=None, headers=None, public=False, timeout=18):
     return payload
 
 
-def _json(url):
-    return json.loads(_read(url))
+def _json(url, *, reader=None):
+    data = json.loads((reader or _read)(url))
+    if not isinstance(data, dict):
+        raise _Invalid("unexpected_json_response")
+    return data
+
+
+def _europe_read(url):
+    """Retry one transient response, keeping rate limits distinct from no match."""
+    for attempt in range(2):
+        retry_after = None
+        try:
+            return _read(url, timeout=7)
+        except HTTPError as exc:
+            if exc.code not in EUROPE_PMC_TRANSIENT:
+                raise
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            reason = f"europe_pmc_transient_http_{exc.code}"
+        except (URLError, OSError, TimeoutError):
+            reason = "europe_pmc_transient_network"
+        if attempt:
+            raise _Transient(reason)
+        delay = 0.3 + random.uniform(0, 0.3)
+        if retry_after:
+            try:
+                delay = float(retry_after)
+            except ValueError:
+                try:
+                    wait_until = parsedate_to_datetime(retry_after)
+                    if wait_until.tzinfo is None:
+                        wait_until = wait_until.replace(tzinfo=timezone.utc)
+                    delay = (wait_until - datetime.now(timezone.utc)).total_seconds()
+                except (TypeError, ValueError, OverflowError):
+                    pass
+            # Respect a longer server request by deferring the DOI, not retrying early.
+            if delay > 3:
+                raise _Transient(reason + "_retry_deferred")
+        time.sleep(max(0, delay))
 
 
 def _local(el):
@@ -124,7 +169,7 @@ def _xml(payload):
     return ET.fromstring(payload)
 
 
-def _sections(root, kind, expected_doi):
+def _sections(root, kind, expected_doi, *, result=None, allow_missing_tei_doi=False):
     if kind == "jats":
         if _local(root) == "pmc-articleset":
             articles = _children(root, "article")
@@ -161,8 +206,13 @@ def _sections(root, kind, expected_doi):
         body = next(iter(_children(txt, "body")), None) if txt is not None else None
         license_name = None
         division, heading = "div", "head"
-    if {_doi(_text(n)) for n in doi_nodes if _text(n)} != {expected_doi}:
+    extracted = {_doi(_text(n)) for n in doi_nodes if _text(n)}
+    if extracted != {expected_doi} and not (kind == "tei" and allow_missing_tei_doi and not extracted):
         raise _Invalid("article_doi_missing_or_mismatched")
+    if result is not None:
+        result["identity_basis"] = "article_doi" if extracted else "doi_matched_source_location"
+        if license_name:
+            result.update(license=license_name, processing_allowed=True)
     if body is None:
         raise _Invalid("article_body_missing")
 
@@ -172,6 +222,11 @@ def _sections(root, kind, expected_doi):
         direct = []
         heads = _children(el, heading)
         name = _text(heads[0]) if heads else ""
+        declared = set()
+        for attr in ("sec-type", "type", "subtype"):
+            declared |= _section_classes(el.get(attr) or "")
+        if len(declared) == 1 and not (declared & _section_classes(name)):
+            name = f"{next(iter(declared)).capitalize()}: {name}" if name else next(iter(declared)).capitalize()
         if name:
             parent = " / ".join(part for part in (parent, name) if part)
         for child in el:
@@ -197,22 +252,45 @@ def _sections(root, kind, expected_doi):
     return out, license_name
 
 
+_METHOD_HEAD = re.compile(
+    r"\b(?:methods?|methodology|materials?|experimental(?: section| procedures?| design| setup)?|"
+    r"(?:sample|specimen|data) (?:preparations?|collection|preprocessing)|"
+    r"study design|validation protocol|statistical analysis)\b", re.I
+)
+_RESULT_HEAD = re.compile(r"\b(?:results?|findings|observations and discussion)\b", re.I)
+
+
+def _section_classes(title):
+    title = re.sub(r"[-_]", " ", title)
+    methods, results = bool(_METHOD_HEAD.search(title)), bool(_RESULT_HEAD.search(title))
+    # A single combined Methods/Results heading is not two independently readable sections.
+    if methods and results:
+        return set()
+    return {"methods"} if methods else {"results"} if results else set()
+
+
 def usable_sections(sections):
-    """Conservative automated proxy, not a human judgment of section quality."""
-    patterns = {
-        "methods": r"\b(?:methods?|methodology|experimental(?: section| procedures?)?|"
-                   r"materials and methods|patients and methods)\b",
-        "results": r"\b(?:results?|findings)\b",
-    }
-    return {
-        label: sum(len(text) for head, text in sections.items()
-                   if re.search(pattern, head, re.I)) >= MIN_SECTION_CHARS
-        for label, pattern in patterns.items()
-    }
+    """Conservative structural proxy; a human still needs to check scientific usability."""
+    counts = {"methods": 0, "results": 0}
+    for path, text in sections.items():
+        labels = set()
+        for head in reversed(path.split(" / ")):
+            if labels := _section_classes(head):
+                break
+        for label in labels:
+            counts[label] += len(text)
+    return {label: n >= MIN_SECTION_CHARS for label, n in counts.items()}
+
+
+def _parsed(result, sections):
+    return result.update(
+        status="ok", sections=sections,
+        section_state="ready" if all(usable_sections(sections).values()) else "manual_review",
+    )
 
 
 def _grobid_url(config):
-    base = config.get("grobid_url", "").rstrip("/")
+    base = (config.get("grobid_url") or "").rstrip("/")
     if not base:
         return None
     u = urlsplit(base)
@@ -238,7 +316,8 @@ def _grobid(pdf, url):
 
 def _result(source, doi):
     return {"status": "unavailable", "source": source, "doi": doi,
-            "format": None, "url": None, "sections": {}}
+            "format": None, "url": None, "sections": {}, "discovered": False,
+            "processing_allowed": None, "section_state": None}
 
 
 def _run(source, record, config, fetch):
@@ -252,8 +331,13 @@ def _run(source, record, config, fetch):
         result.update(status="unavailable", detail=str(exc))
     except _Disallowed as exc:
         result.update(status="disallowed", detail=str(exc))
+        if str(exc).startswith(("jats_license", "openalex_license", "openalex_oa_versions",
+                                "openalex_location_pdf_license", "unpaywall_pdf_license")):
+            result["processing_allowed"] = False
     except _Invalid as exc:
         result.update(status="invalid_content", detail=str(exc))
+    except _Transient as exc:
+        result.update(status="error", detail=str(exc))
     except HTTPError as exc:
         result.update(status="unavailable" if exc.code in (404, 410) else "error",
                       detail=f"http_{exc.code}")
@@ -264,28 +348,39 @@ def _run(source, record, config, fetch):
     return result
 
 
+def _openalex_metadata(record, config, result):
+    doi = result["doi"]
+    candidate = str(record.get("openalex_id") or "").rsplit("/", 1)[-1]
+    work = candidate if re.fullmatch(r"W[0-9]+", candidate) else "doi:" + quote(doi, safe="")
+    key = config.get("api_key")
+    query = "?" + urlencode({"api_key": key}) if key else ""
+    info = _json(f"https://api.openalex.org/works/{work}{query}")
+    if _doi(info.get("doi")) != doi:
+        raise _Invalid("openalex_doi_mismatch")
+    return info, query
+
+
 def _openalex(record, config, result):
-    key = config.get("api_key", "")
+    key = config.get("api_key")
     if not key:
         result.update(status="needs_config", detail="openalex_api_key")
         return
     doi = result["doi"]
-    candidate = str(record.get("openalex_id") or "").rsplit("/", 1)[-1]
-    work = candidate if re.fullmatch(r"W[0-9]+", candidate) else "doi:" + quote(doi, safe="")
-    query = "?" + urlencode({"api_key": key})
-    info = _json(f"https://api.openalex.org/works/{work}{query}")
-    if _doi(info.get("doi")) != doi:
-        raise _Invalid("openalex_doi_mismatch")
+    info, query = _openalex_metadata(record, config, result)
+    urls = info.get("content_urls") or {}
+    result["discovered"] = bool(urls.get("grobid_xml") or urls.get("pdf"))
+    if not result["discovered"]:
+        raise _Unavailable("no_cached_openalex_content")
     oa = info.get("best_oa_location") or {}
     license_name = _license(oa.get("license"))
     if not oa.get("is_oa") or license_name not in LICENSES:
         raise _Disallowed("openalex_license_not_verifiably_permitted")
     metadata_licenses = {
-        _license(loc.get("license")) for loc in info.get("locations", []) if loc.get("is_oa")
+        _license(loc.get("license")) for loc in (info.get("locations") or []) if loc.get("is_oa")
     } - {None}
     if metadata_licenses - LICENSES:
         raise _Disallowed("openalex_oa_versions_have_conflicting_licenses")
-    urls = info.get("content_urls") or {}
+    result["processing_allowed"] = True
     invalid_tei = False
     for field in ("grobid_xml", "pdf"):
         url = urls.get(field)
@@ -302,7 +397,7 @@ def _openalex(record, config, result):
                       url=url, license=license_name, license_basis="openalex_oa_location_metadata")
         if field == "grobid_xml":
             try:
-                sections, _ = _sections(_xml(_read(url + query)), "tei", doi)
+                sections, _ = _sections(_xml(_read(url + query)), "tei", doi, result=result)
             except (_Invalid, ET.ParseError):
                 invalid_tei = True
                 continue
@@ -315,8 +410,9 @@ def _openalex(record, config, result):
             if not local:
                 result.update(status="needs_config", detail="grobid_required_for_pdf")
                 return
-            sections, _ = _sections(_grobid(_read(url + query), local), "tei", doi)
-        result.update(status="ok", sections=sections)
+            sections, _ = _sections(_grobid(_read(url + query), local), "tei", doi, result=result,
+                                    allow_missing_tei_doi=True)
+        _parsed(result, sections)
         return
     if invalid_tei:
         raise _Invalid("invalid_openalex_tei")
@@ -327,19 +423,74 @@ def _europe_pmc(_record, _config, result):
     doi = result["doi"]
     r = _json(EUROPE_PMC + "/search?" + urlencode({
         "query": f'DOI:"{doi}"', "format": "json", "resultType": "core", "pageSize": 10
-    }))
-    matches = [
-        item for item in r.get("resultList", {}).get("result", [])
-        if _doi(item.get("doi")) == doi and item.get("isOpenAccess") == "Y"
-        and re.fullmatch(r"PMC[0-9]+", item.get("pmcid") or "")
+    }), reader=_europe_read)
+    exact = [
+        item for item in ((r.get("resultList") or {}).get("result") or [])
+        if _doi(item.get("doi")) == doi and re.fullmatch(r"PMC[0-9]+", item.get("pmcid") or "")
     ]
+    result["discovered"] = bool(exact)
+    matches = [item for item in exact if item.get("isOpenAccess") == "Y"]
     if not matches:
+        if exact:
+            result["processing_allowed"] = False
         raise _Unavailable("no_exact_open_pmc_match")
     url = f"{EUROPE_PMC}/{matches[0]['pmcid']}/fullTextXML"
     result.update(format="jats", url=url)
-    sections, license_name = _sections(_xml(_read(url)), "jats", doi)
-    result.update(status="ok", sections=sections, license=license_name,
-                  license_basis="article_jats_permissions")
+    sections, license_name = _sections(_xml(_europe_read(url)), "jats", doi, result=result)
+    result.update(license=license_name, license_basis="article_jats_permissions")
+    _parsed(result, sections)
+
+
+def _from_pdf_locations(locations, result, config, *, url_key, namespace):
+    """Try exact-source, explicitly licensed public PDF links and local GROBID."""
+    doi = result["doi"]
+    seen = set()
+    saw_unlicensed = False
+    last_error = None
+    deferred = False
+    for loc in locations:
+        url = loc.get(url_key)
+        if not url:
+            continue
+        result["discovered"] = True
+        license_name = _license(loc.get("license"))
+        if license_name not in LICENSES:
+            saw_unlicensed = True
+            continue
+        # A duplicate unlicensed listing must not hide an independently licensed location.
+        if url in seen:
+            continue
+        seen.add(url)
+        result.update(format="pdf_to_tei", url=_url_without_query(url), license=license_name,
+                      processing_allowed=True, license_basis=f"{namespace}_exact_pdf_location")
+        local = _grobid_url(config)
+        if not local:
+            # Continue only to produce a truthful discovery/license result.
+            deferred = True
+            break
+        try:
+            sections, _ = _sections(_grobid(_read(url, public=True), local), "tei", doi, result=result,
+                                    allow_missing_tei_doi=True)
+        except (HTTPError, URLError, OSError, _Invalid, _Disallowed, ET.ParseError) as exc:
+            last_error = exc
+            continue
+        _parsed(result, sections)
+        return
+    if deferred:
+        result.update(status="needs_config", detail="grobid_required_for_pdf")
+        return
+    if last_error:
+        raise last_error
+    if saw_unlicensed:
+        raise _Disallowed(f"{namespace}_pdf_license_not_verifiably_permitted")
+    raise _Unavailable(f"no_direct_{namespace}_pdf")
+
+
+def _openalex_location(record, config, result):
+    info, _ = _openalex_metadata(record, config, result)
+    locations = [info.get("best_oa_location") or {}, *(info.get("locations") or [])]
+    candidates = [loc for loc in locations if loc.get("is_oa")]
+    _from_pdf_locations(candidates, result, config, url_key="pdf_url", namespace="openalex_location")
 
 
 def _unpaywall(_record, config, result):
@@ -355,42 +506,15 @@ def _unpaywall(_record, config, result):
     if not data.get("is_oa"):
         raise _Unavailable("no_unpaywall_oa_location")
     locations = [data.get("best_oa_location") or {}, *(data.get("oa_locations") or [])]
-    seen = set()
-    eligible = False
-    saw_unlicensed = False
-    last_error = None
-    for loc in locations:
-        url = loc.get("url_for_pdf")
-        if not url or url in seen:
-            continue
-        seen.add(url)
-        license_name = _license(loc.get("license"))
-        if license_name not in LICENSES:
-            saw_unlicensed = True
-            continue
-        eligible = True
-        result.update(format="pdf_to_tei", url=_url_without_query(url), license=license_name,
-                      license_basis="unpaywall_exact_pdf_location")
-        local = _grobid_url(config)
-        if not local:
-            result.update(status="needs_config", detail="grobid_required_for_pdf")
-            return
-        try:
-            sections, _ = _sections(_grobid(_read(url, public=True), local), "tei", doi)
-        except (HTTPError, URLError, OSError, _Invalid, _Disallowed, ET.ParseError) as exc:
-            last_error = exc
-            continue
-        result.update(status="ok", sections=sections)
-        return
-    if last_error:
-        raise last_error
-    if saw_unlicensed and not eligible:
-        raise _Disallowed("unpaywall_pdf_license_not_verifiably_permitted")
-    raise _Unavailable("no_direct_unpaywall_pdf")
+    _from_pdf_locations(locations, result, config, url_key="url_for_pdf", namespace="unpaywall")
 
 
 def fetch_openalex(record, config):
     return _run("openalex", record, config, _openalex)
+
+
+def fetch_openalex_location(record, config):
+    return _run("openalex_location", record, config, _openalex_location)
 
 
 def fetch_europe_pmc(record, config):
