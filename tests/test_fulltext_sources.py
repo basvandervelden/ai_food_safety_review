@@ -42,6 +42,30 @@ def encoded(data):
 
 
 class SourceTests(unittest.TestCase):
+    @patch.object(adapters, "_read")
+    def test_plos_native_jats_checks_exact_doi_and_license(self, read):
+        doi = "10.1371/journal.pone.0185809"
+        native = JATS.replace(b"10.1000/a.b", doi.encode())
+        read.return_value = native
+        item = adapters.fetch_plos_xml({"doi": doi}, {})
+        self.assertEqual((item["status"], item["section_state"]), ("ok", "ready"))
+        self.assertEqual(item["license"], "cc-by")
+        self.assertIn("journals.plos.org/plosone/", read.call_args.args[0])
+        read.return_value = JATS
+        self.assertEqual(adapters.fetch_plos_xml({"doi": doi}, {})["status"], "invalid_content")
+
+    @patch.object(adapters.time, "sleep")
+    @patch.object(adapters, "_read")
+    def test_pmc_native_exact_mapping_and_oai_permissions(self, read, _sleep):
+        mapping = encoded({"records": [{"doi": "10.1000/a.b", "pmcid": "PMC123"}]})
+        read.side_effect = [mapping, b"<OAI-PMH><GetRecord><record><metadata>" + JATS
+                            + b"</metadata></record></GetRecord></OAI-PMH>"]
+        out = adapters.fetch_pmc_native(RECORD, CONFIG)
+        self.assertEqual(out["status"], "ok", out)
+        self.assertTrue(out["processing_allowed"])
+        read.side_effect = [mapping, b'<OAI-PMH><error code="cannotDisseminateFormat"/></OAI-PMH>']
+        self.assertEqual(adapters.fetch_pmc_native(RECORD, CONFIG)["detail"], "no_reusable_native_pmc_xml")
+
     @patch.object(adapters, "_read", side_effect=[encoded(ALEX), TEI])
     def test_openalex_tei_success(self, read):
         out = adapters.fetch_openalex(RECORD, CONFIG)

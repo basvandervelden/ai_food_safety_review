@@ -8,6 +8,7 @@ import random
 import re
 import socket
 import time
+from threading import Lock
 import uuid
 import xml.etree.ElementTree as ET
 from urllib.error import HTTPError, URLError
@@ -524,3 +525,64 @@ def fetch_europe_pmc(record, config):
 def fetch_unpaywall(record, config):
     return _run("unpaywall", record, config, _unpaywall)
 
+
+
+def _plos_xml(_record, _config, result):
+    doi = result["doi"]
+    if not re.fullmatch(r"10\.1371/journal\.[a-z]+\.\d+", doi):
+        raise _Unavailable("not_a_plos_doi")
+    journal = doi.split(".")[2]
+    journals = {"pone": "plosone", "pbio": "plosbiology", "pmed": "plosmedicine",
+                "pgen": "plosgenetics", "pcbi": "ploscompbiol", "ppat": "plospathogens",
+                "pntd": "plosntds"}
+    if journal not in journals:
+        raise _Unavailable("unsupported_plos_journal")
+    url = f"https://journals.plos.org/{journals[journal]}/article/file?" + urlencode({
+        "id": doi, "type": "manuscript",
+    })
+    sections, license_name = _sections(_xml(_read(url)), "jats", doi, result=result)
+    result.update(discovered=True, processing_allowed=True, format="jats",
+                  url=_url_without_query(url), license=license_name,
+                  license_basis="publisher_jats_permissions")
+    _parsed(result, sections)
+
+
+_PMC_OAI_LOCK = Lock()
+
+
+def _pmc_native(_record, _config, result):
+    doi = result["doi"]
+    response = _json("https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/?" + urlencode({
+        "ids": doi, "format": "json", "tool": "living-food-safety-review",
+    }))
+    matches = [
+        item["pmcid"][3:] for item in response.get("records", [])
+        if _doi(item.get("doi")) == doi and re.fullmatch(r"PMC[0-9]+", item.get("pmcid") or "")
+    ]
+    if not matches:
+        raise _Unavailable("no_exact_native_pmc_match")
+    url = "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?" + urlencode({
+        "verb": "GetRecord", "identifier": "oai:pubmedcentral.nih.gov:" + matches[0],
+        "metadataPrefix": "pmc",
+    })
+    with _PMC_OAI_LOCK:
+        root = _xml(_read(url))
+        time.sleep(0.35)  # Keep OAI requests serial and below three requests/second.
+    articles = list(_walk(root, "article"))
+    if not articles and any(n.get("code") in ("cannotDisseminateFormat", "idDoesNotExist")
+                            for n in _walk(root, "error")):
+        raise _Unavailable("no_reusable_native_pmc_xml")
+    if len(articles) != 1:
+        raise _Invalid("unexpected_pmc_oai_article_count")
+    result.update(discovered=True, format="jats", url=url)
+    sections, license_name = _sections(articles[0], "jats", doi, result=result)
+    result.update(processing_allowed=True, license=license_name, license_basis="article_jats_permissions")
+    _parsed(result, sections)
+
+
+def fetch_pmc_native(record, config):
+    return _run("pmc_native", record, config, _pmc_native)
+
+
+def fetch_plos_xml(record, config):
+    return _run("plos_xml", record, config, _plos_xml)

@@ -14,7 +14,7 @@ try:
 except ImportError:
     import fulltext_sources as sources
 
-ORDER = ("openalex", "europe_pmc", "openalex_location", "unpaywall")
+ORDER = ("plos_xml", "pmc_native", "openalex", "europe_pmc", "openalex_location", "unpaywall")
 # A publisher-confirmed CC-BY article with explicit Methods and Results.
 POSITIVE_CONTROL = {"doi": "10.1371/journal.pone.0185809"}
 
