@@ -2,28 +2,62 @@
   "meta": {
     "mode": "automated_candidates",
     "title": "Living AI for Food Safety",
-    "updated_at": "2026-12-09T21:05:34Z",
+    "updated_at": "2026-12-10T22:50:12Z",
     "note": "Automated candidate evidence map; not a validated systematic review. Publication-date search may miss delayed indexing.",
     "original_review_doi": "10.1038/s41538-026-00925-1",
     "source": "OpenAlex title/abstract search + optional LLM classification",
-    "retrieved": 4096,
+    "retrieved": 4103,
     "new_candidates": 1,
-    "review_queue": 357,
+    "review_queue": 358,
     "lookback_days": null,
     "search_start": "2024-01-01",
-    "search_end": "2026-12-09",
+    "search_end": "2026-12-10",
     "max_pages": 20,
     "search_progress": {
       "status": "completed",
       "signature": "adff9f6a16d684ab",
       "calls_this_run": 106,
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-10",
       "coverage_warnings": []
     },
     "query_count": 19,
     "llm_enabled": false
   },
   "papers": [
+    {
+      "id": "doi:10.5815/ijieeb.2026.06.02",
+      "doi": "10.5815/ijieeb.2026.06.02",
+      "title": "IoT and ML Enabled Smart Tiffin Box: A Comprehensive Assessment of Food Quality Monitoring and Enhancement for Modern Lifestyles",
+      "authors": [
+        "Md. Reazul Islam",
+        "Md. Owafeeuzzaman Patwary",
+        "Md. Imtiaz Ahmed",
+        "Iftakhar Ahmed Chowdhury",
+        "Md. Abdullah-Al-Jubair",
+        "Rajarshi Roy Chowdhury"
+      ],
+      "date": "2026-12-08",
+      "year": 2026,
+      "journal": "International Journal of Information Engineering and Electronic Business",
+      "url": "https://doi.org/10.5815/ijieeb.2026.06.02",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-10",
+      "openalex_id": "https://openalex.org/W7249496201",
+      "domain": "General food safety",
+      "application": "Laboratory testing",
+      "data_type": "Sensors & biosensors",
+      "ai_method": "Classical machine learning",
+      "ai_family": "Machine learning (ML)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.97,
+        "reason": "Keyword evidence: 2 food-safety signals, 4 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
     {
       "id": "doi:10.1021/acs.analchem.6c05065",
       "doi": "10.1021/acs.analchem.6c05065",

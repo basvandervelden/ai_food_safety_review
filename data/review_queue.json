@@ -2086,6 +2086,13 @@
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
   {
+    "id": "doi:10.3389/fsybi.2026.1977859",
+    "title": "Discovering and engineering ligand-binding domains for chemically induced dimerisation-based biosensors",
+    "doi": "10.3389/fsybi.2026.1977859",
+    "score": 0.48,
+    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
+  },
+  {
     "id": "doi:10.1007/s12161-026-03370-8",
     "title": "Explainable Artificial Intelligence for Intelligent Food Inspection Systems: Transitioning from Predictive Accuracy to Industrial Trust (A Systematic Review)",
     "doi": "10.1007/s12161-026-03370-8",
