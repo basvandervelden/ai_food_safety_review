@@ -2,22 +2,22 @@
   "meta": {
     "mode": "automated_candidates",
     "title": "Living AI for Food Safety",
-    "updated_at": "2026-12-11T23:35:35Z",
+    "updated_at": "2026-12-12T22:15:15Z",
     "note": "Automated candidate evidence map; not a validated systematic review. Publication-date search may miss delayed indexing.",
     "original_review_doi": "10.1038/s41538-026-00925-1",
     "source": "OpenAlex title/abstract search + optional LLM classification",
-    "retrieved": 4105,
-    "new_candidates": 3,
+    "retrieved": 4103,
+    "new_candidates": 1,
     "review_queue": 358,
     "lookback_days": null,
     "search_start": "2024-01-01",
-    "search_end": "2026-12-11",
+    "search_end": "2026-12-12",
     "max_pages": 20,
     "search_progress": {
       "status": "completed",
       "signature": "adff9f6a16d684ab",
       "calls_this_run": 105,
-      "last_checked": "2026-12-11",
+      "last_checked": "2026-12-12",
       "coverage_warnings": []
     },
     "query_count": 19,
@@ -19937,6 +19937,37 @@
         "status": "automated_candidate",
         "confidence": 0.66,
         "reason": "Keyword evidence: 1 food-safety signals, 2 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.1016/j.crfs.2026.101631",
+      "doi": "10.1016/j.crfs.2026.101631",
+      "title": "Transferable AI for rapid bacterial detection in food matrices through domain-specific pretraining and interference-aware learning",
+      "authors": [
+        "Hyeon Woo Park",
+        "Luyao Ma",
+        "Nitin Nitin"
+      ],
+      "date": "2026-01-01",
+      "year": 2026,
+      "journal": "Current Research in Food Science",
+      "url": "https://doi.org/10.1016/j.crfs.2026.101631",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-12",
+      "openalex_id": "https://openalex.org/W7240212480",
+      "domain": "Microbiological hazards",
+      "application": "Laboratory testing",
+      "data_type": "Imaging & microscopy",
+      "ai_method": "Other / unspecified",
+      "ai_family": "Other / mixed",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.84,
+        "reason": "Keyword evidence: 4 food-safety signals, 1 AI signals. Heuristic output requires validation.",
         "classification_method": "heuristic"
       }
     },
