@@ -2,28 +2,60 @@
   "meta": {
     "mode": "automated_candidates",
     "title": "Living AI for Food Safety",
-    "updated_at": "2026-12-12T22:15:15Z",
+    "updated_at": "2026-12-13T21:42:40Z",
     "note": "Automated candidate evidence map; not a validated systematic review. Publication-date search may miss delayed indexing.",
     "original_review_doi": "10.1038/s41538-026-00925-1",
     "source": "OpenAlex title/abstract search + optional LLM classification",
-    "retrieved": 4103,
-    "new_candidates": 1,
+    "retrieved": 4101,
+    "new_candidates": 2,
     "review_queue": 358,
     "lookback_days": null,
     "search_start": "2024-01-01",
-    "search_end": "2026-12-12",
+    "search_end": "2026-12-13",
     "max_pages": 20,
     "search_progress": {
       "status": "completed",
       "signature": "adff9f6a16d684ab",
       "calls_this_run": 105,
-      "last_checked": "2026-12-12",
+      "last_checked": "2026-12-13",
       "coverage_warnings": []
     },
     "query_count": 19,
     "llm_enabled": false
   },
   "papers": [
+    {
+      "id": "doi:10.5281/zenodo.25113211",
+      "doi": "10.5281/zenodo.25113211",
+      "title": "Trends In Analysis of Essential Oils",
+      "authors": [
+        "Aayushi Prajapati",
+        "Vaishali Karkhanis",
+        "Sonalika Shah¹",
+        "Hetvi Raval"
+      ],
+      "date": "2026-12-12",
+      "year": 2026,
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "url": "https://doi.org/10.5281/zenodo.25113211",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-13",
+      "openalex_id": "https://openalex.org/W7250709596",
+      "domain": "Food fraud & authenticity",
+      "application": "Laboratory testing",
+      "data_type": "Mass spectrometry",
+      "ai_method": "Classical machine learning",
+      "ai_family": "Machine learning (ML)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.66,
+        "reason": "Keyword evidence: 1 food-safety signals, 2 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
     {
       "id": "doi:10.5281/zenodo.25064715",
       "doi": "10.5281/zenodo.25064715",
@@ -31133,6 +31165,37 @@
         "status": "automated_candidate",
         "confidence": 0.97,
         "reason": "Keyword evidence: 4 food-safety signals, 2 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.17051/njsfai/03.01.10",
+      "doi": "10.17051/njsfai/03.01.10",
+      "title": "Antimicrobial Carbon Sorbents for Pathogen Control and Drug Residue Removal in Aquatic Systems",
+      "authors": [
+        "Fahad Al-Jame",
+        "Wesam Ali",
+        "H. Ashour"
+      ],
+      "date": "2025-04-09",
+      "year": 2025,
+      "journal": "National Journal of Smart Fisheries and Aquaculture Innovation",
+      "url": "https://doi.org/10.17051/njsfai/03.01.10",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-13",
+      "openalex_id": "https://openalex.org/W7220348330",
+      "domain": "Microbiological hazards",
+      "application": "Laboratory testing",
+      "data_type": "Other",
+      "ai_method": "Classical machine learning",
+      "ai_family": "Machine learning (ML)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.97,
+        "reason": "Keyword evidence: 3 food-safety signals, 3 AI signals. Heuristic output requires validation.",
         "classification_method": "heuristic"
       }
     },
