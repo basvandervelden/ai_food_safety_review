@@ -1,11 +1,11 @@
 {
-  "generated_on": "2026-12-13",
-  "new_last_30_days": 63,
+  "generated_on": "2026-12-15",
+  "new_last_30_days": 60,
   "domains": {
     "Food fraud & authenticity": 8,
-    "General food safety": 23,
-    "Chemical hazards": 18,
-    "Microbiological hazards": 14
+    "General food safety": 22,
+    "Chemical hazards": 17,
+    "Microbiological hazards": 13
   },
   "recent_ids": [
     "doi:10.5281/zenodo.25113211",
