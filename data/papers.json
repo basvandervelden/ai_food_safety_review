@@ -2,12 +2,12 @@
   "meta": {
     "mode": "automated_candidates",
     "title": "Living AI for Food Safety",
-    "updated_at": "2026-12-16T02:22:47Z",
+    "updated_at": "2026-12-16T17:17:34Z",
     "note": "Automated candidate evidence map; not a validated systematic review. Publication-date search may miss delayed indexing.",
     "original_review_doi": "10.1038/s41538-026-00925-1",
     "source": "OpenAlex title/abstract search + optional LLM classification",
-    "retrieved": 4112,
-    "new_candidates": 2,
+    "retrieved": 4120,
+    "new_candidates": 1,
     "review_queue": 359,
     "lookback_days": null,
     "search_start": "2024-01-01",
@@ -24,6 +24,37 @@
     "llm_enabled": false
   },
   "papers": [
+    {
+      "id": "doi:10.1080/15226514.2026.2777668",
+      "doi": "10.1080/15226514.2026.2777668",
+      "title": "Phytoremediation as a system: an evidence-graded review of plant metal transporters, rhizosphere interventions and predictive models for cadmium, lead, zinc, copper and arsenic",
+      "authors": [
+        "Nasir Ali",
+        "Fazal Hadi",
+        "Mohammad Ali"
+      ],
+      "date": "2026-12-14",
+      "year": 2026,
+      "journal": "International Journal of Phytoremediation",
+      "url": "https://doi.org/10.1080/15226514.2026.2777668",
+      "publication_type": "Review",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-16",
+      "openalex_id": "https://openalex.org/W7252442460",
+      "domain": "Chemical hazards",
+      "application": "Methods & perspectives",
+      "data_type": "Text & reports",
+      "ai_method": "Review / synthesis",
+      "ai_family": "Other / mixed",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.97,
+        "reason": "Keyword evidence: 3 food-safety signals, 2 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
     {
       "id": "doi:10.1038/s43246-026-01447-9",
       "doi": "10.1038/s43246-026-01447-9",
