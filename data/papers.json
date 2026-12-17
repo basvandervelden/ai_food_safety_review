@@ -2,28 +2,61 @@
   "meta": {
     "mode": "automated_candidates",
     "title": "Living AI for Food Safety",
-    "updated_at": "2026-12-16T17:17:34Z",
+    "updated_at": "2026-12-17T13:10:57Z",
     "note": "Automated candidate evidence map; not a validated systematic review. Publication-date search may miss delayed indexing.",
     "original_review_doi": "10.1038/s41538-026-00925-1",
     "source": "OpenAlex title/abstract search + optional LLM classification",
-    "retrieved": 4120,
-    "new_candidates": 1,
-    "review_queue": 359,
+    "retrieved": 4131,
+    "new_candidates": 3,
+    "review_queue": 360,
     "lookback_days": null,
     "search_start": "2024-01-01",
-    "search_end": "2026-12-16",
+    "search_end": "2026-12-17",
     "max_pages": 20,
     "search_progress": {
       "status": "completed",
       "signature": "adff9f6a16d684ab",
-      "calls_this_run": 105,
-      "last_checked": "2026-12-16",
+      "calls_this_run": 106,
+      "last_checked": "2026-12-17",
       "coverage_warnings": []
     },
     "query_count": 19,
     "llm_enabled": false
   },
   "papers": [
+    {
+      "id": "doi:10.18080/jtde.v14n4.1491",
+      "doi": "10.18080/jtde.v14n4.1491",
+      "title": "IoT-Based Electronic Nose for Real-Time Detection of Food Spoilage in Commercial Foods Using Machine Learning Algorithms",
+      "authors": [
+        "Ashraf A. Tahat",
+        "Talal Edwan",
+        "Rahaf AlHaddadein",
+        "Abdallah Oqaily",
+        "Mirna Jamalieh"
+      ],
+      "date": "2026-12-16",
+      "year": 2026,
+      "journal": "Journal of Telecommunications and the Digital Economy",
+      "url": "https://doi.org/10.18080/jtde.v14n4.1491",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-17",
+      "openalex_id": "https://openalex.org/W7252581745",
+      "domain": "Microbiological hazards",
+      "application": "Laboratory testing",
+      "data_type": "Sensors & biosensors",
+      "ai_method": "Deep learning",
+      "ai_family": "Deep learning (DL)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.97,
+        "reason": "Keyword evidence: 3 food-safety signals, 4 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
     {
       "id": "doi:10.1080/15226514.2026.2777668",
       "doi": "10.1080/15226514.2026.2777668",
@@ -12420,6 +12453,37 @@
         "status": "automated_candidate",
         "confidence": 0.84,
         "reason": "Keyword evidence: 1 food-safety signals, 3 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.5281/zenodo.25184821",
+      "doi": "10.5281/zenodo.25184821",
+      "title": "D7.3 Data Management Plan V2",
+      "authors": [
+        "Antonis Koukourikos",
+        "Felipe Arruda Pontes",
+        "Shintaro Kinoshita"
+      ],
+      "date": "2026-04-30",
+      "year": 2026,
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "url": "https://doi.org/10.5281/zenodo.25184821",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-17",
+      "openalex_id": "https://openalex.org/W7252544212",
+      "domain": "Microbiological hazards",
+      "application": "Inspection & enforcement",
+      "data_type": "Genomics & sequencing",
+      "ai_method": "Classical machine learning",
+      "ai_family": "Machine learning (ML)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.66,
+        "reason": "Keyword evidence: 1 food-safety signals, 2 AI signals. Heuristic output requires validation.",
         "classification_method": "heuristic"
       }
     },
@@ -30365,6 +30429,37 @@
         "status": "automated_candidate",
         "confidence": 0.84,
         "reason": "Keyword evidence: 2 food-safety signals, 2 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.5281/zenodo.25284646",
+      "doi": "10.5281/zenodo.25284646",
+      "title": "D7.2 Data Management Plan V1",
+      "authors": [
+        "Antonis Koukourikos",
+        "Matthias Filter",
+        "Christopher Brewster"
+      ],
+      "date": "2025-04-30",
+      "year": 2025,
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "url": "https://doi.org/10.5281/zenodo.25284646",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-17",
+      "openalex_id": "https://openalex.org/W7252559643",
+      "domain": "Microbiological hazards",
+      "application": "Inspection & enforcement",
+      "data_type": "Genomics & sequencing",
+      "ai_method": "Classical machine learning",
+      "ai_family": "Machine learning (ML)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.66,
+        "reason": "Keyword evidence: 1 food-safety signals, 2 AI signals. Heuristic output requires validation.",
         "classification_method": "heuristic"
       }
     },

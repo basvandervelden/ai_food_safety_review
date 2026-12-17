@@ -1400,6 +1400,13 @@
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
   {
+    "id": "doi:10.37385/dp6q3164",
+    "title": "Green Technology and Safety and Health Research Trends: A Decade of Bibliometric Review (2016 to 2025)",
+    "doi": "10.37385/dp6q3164",
+    "score": 0.48,
+    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
+  },
+  {
     "id": "doi:10.1016/j.foodchem.2026.152638",
     "title": "Volatile metabolomics, transcriptomics, and machine learning to develop Bacillus-based whole-cell biosensors for early warning of Aspergillus flavus contamination and AFB1 threshold exceedance in maize",
     "doi": "10.1016/j.foodchem.2026.152638",
