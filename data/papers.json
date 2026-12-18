@@ -2,22 +2,22 @@
   "meta": {
     "mode": "automated_candidates",
     "title": "Living AI for Food Safety",
-    "updated_at": "2026-12-17T13:10:57Z",
+    "updated_at": "2026-12-18T12:51:02Z",
     "note": "Automated candidate evidence map; not a validated systematic review. Publication-date search may miss delayed indexing.",
     "original_review_doi": "10.1038/s41538-026-00925-1",
     "source": "OpenAlex title/abstract search + optional LLM classification",
-    "retrieved": 4131,
-    "new_candidates": 3,
+    "retrieved": 4133,
+    "new_candidates": 2,
     "review_queue": 360,
     "lookback_days": null,
     "search_start": "2024-01-01",
-    "search_end": "2026-12-17",
+    "search_end": "2026-12-18",
     "max_pages": 20,
     "search_progress": {
       "status": "completed",
       "signature": "adff9f6a16d684ab",
       "calls_this_run": 106,
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "coverage_warnings": []
     },
     "query_count": 19,
@@ -332,6 +332,41 @@
       }
     },
     {
+      "id": "doi:10.2903/sp.efsa.2026.en-12539",
+      "doi": "10.2903/sp.efsa.2026.en-12539",
+      "title": "Towards digital food and feed traceability: Leveraging interoperable software tools, harmonized data elements, capacity building, and cross‐authority partnerships for enhanced collaboration ‐ From research into practice ‐",
+      "authors": [
+        "Marion Gottschald",
+        "Alexander Falenski",
+        "Marco Rügen",
+        "Latife Salih",
+        "Arne Zerndt",
+        "Hanna Hauck",
+        "Tenhagen Bernd‐Alois"
+      ],
+      "date": "2026-12-01",
+      "year": 2026,
+      "journal": "EFSA Supporting Publications",
+      "url": "https://doi.org/10.2903/sp.efsa.2026.en-12539",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-18",
+      "openalex_id": "https://openalex.org/W7252667804",
+      "domain": "General food safety",
+      "application": "Early warning",
+      "data_type": "Text & reports",
+      "ai_method": "Classical machine learning",
+      "ai_family": "Machine learning (ML)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.66,
+        "reason": "Keyword evidence: 2 food-safety signals, 1 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
       "id": "doi:10.24867/jpe-2026-02-001",
       "doi": "10.24867/jpe-2026-02-001",
       "title": "A comprehensive review on advances in food packaging machinery",
@@ -424,6 +459,35 @@
         "status": "automated_candidate",
         "confidence": 0.97,
         "reason": "Keyword evidence: 4 food-safety signals, 2 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.31359/2312.3990.2026.40.2.122",
+      "doi": "10.31359/2312.3990.2026.40.2.122",
+      "title": "ФАЛЬСИФІКАЦІЯ М’ЯСНИХ ТА ОЛІЄЖИРОВИХ ПРОДУКТІВ: МЕТОДИ ВИЯВЛЕННЯ ТА ЇХ ІНТЕГРАЦІЯ В СИСТЕМУ УПРАВЛІННЯ ЯКІСТЮ І БЕЗПЕЧНІСТЮ ХАРЧОВИХ ПРОДУКТІВ",
+      "authors": [
+        "Ренат Сергійович Танчик"
+      ],
+      "date": "2026-11-30",
+      "year": 2026,
+      "journal": "PROGRESSIVE TECHNIQUE AND TECHNOLOGIES OF FOOD PRODUCTION ENTERPRISES CATERING BUSINESS AND TRADE",
+      "url": "https://doi.org/10.31359/2312.3990.2026.40.2.122",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-18",
+      "openalex_id": "https://openalex.org/W7252723990",
+      "domain": "Food fraud & authenticity",
+      "application": "Laboratory testing",
+      "data_type": "Spectroscopy",
+      "ai_method": "Classical machine learning",
+      "ai_family": "Machine learning (ML)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.84,
+        "reason": "Keyword evidence: 3 food-safety signals, 1 AI signals. Heuristic output requires validation.",
         "classification_method": "heuristic"
       }
     },
