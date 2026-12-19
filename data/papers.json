@@ -2,28 +2,91 @@
   "meta": {
     "mode": "automated_candidates",
     "title": "Living AI for Food Safety",
-    "updated_at": "2026-12-18T12:51:02Z",
+    "updated_at": "2026-12-19T12:14:48Z",
     "note": "Automated candidate evidence map; not a validated systematic review. Publication-date search may miss delayed indexing.",
     "original_review_doi": "10.1038/s41538-026-00925-1",
     "source": "OpenAlex title/abstract search + optional LLM classification",
-    "retrieved": 4133,
+    "retrieved": 4135,
     "new_candidates": 2,
     "review_queue": 360,
     "lookback_days": null,
     "search_start": "2024-01-01",
-    "search_end": "2026-12-18",
+    "search_end": "2026-12-19",
     "max_pages": 20,
     "search_progress": {
       "status": "completed",
       "signature": "adff9f6a16d684ab",
       "calls_this_run": 106,
-      "last_checked": "2026-12-18",
+      "last_checked": "2026-12-19",
       "coverage_warnings": []
     },
     "query_count": 19,
     "llm_enabled": false
   },
   "papers": [
+    {
+      "id": "doi:10.3389/frfst.2026.1999370",
+      "doi": "10.3389/frfst.2026.1999370",
+      "title": "Comparative growth modeling of three major foodborne pathogens using ComBase: single-pathogen versus multi-pathogen prediction and transferability across food matrices",
+      "authors": [
+        "Soo Jin Kong",
+        "Ki Sun Yoon"
+      ],
+      "date": "2026-12-18",
+      "year": 2026,
+      "journal": "Frontiers in Food Science and Technology",
+      "url": "https://doi.org/10.3389/frfst.2026.1999370",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-19",
+      "openalex_id": "https://openalex.org/W7252882420",
+      "domain": "Microbiological hazards",
+      "application": "Early warning",
+      "data_type": "Other",
+      "ai_method": "Classical machine learning",
+      "ai_family": "Machine learning (ML)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.97,
+        "reason": "Keyword evidence: 7 food-safety signals, 2 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.3389/fnut.2026.2036619",
+      "doi": "10.3389/fnut.2026.2036619",
+      "title": "Valorization of fruit processing by-products into functional food ingredients through green processing and emerging artificial intelligence applications",
+      "authors": [
+        "Byoung-Hoon Yoon",
+        "Haknyeong Hong",
+        "Van‐Long Truong",
+        "Nitin Nitin",
+        "Woo‐Sik Jeong"
+      ],
+      "date": "2026-12-18",
+      "year": 2026,
+      "journal": "Frontiers in Nutrition",
+      "url": "https://doi.org/10.3389/fnut.2026.2036619",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-19",
+      "openalex_id": "https://openalex.org/W7252832223",
+      "domain": "General food safety",
+      "application": "Laboratory testing",
+      "data_type": "Spectroscopy",
+      "ai_method": "Classical machine learning",
+      "ai_family": "Machine learning (ML)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.66,
+        "reason": "Keyword evidence: 1 food-safety signals, 2 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
     {
       "id": "doi:10.18080/jtde.v14n4.1491",
       "doi": "10.18080/jtde.v14n4.1491",
