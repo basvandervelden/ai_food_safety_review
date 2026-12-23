@@ -1,5 +1,7 @@
 # Living AI for Food Safety — living evidence map
 
+**[Open the live Living SLR dashboard](https://basvandervelden.github.io/ai_food_safety_review/)**
+
 ## ASReview classifier (ready for original Excel export)
 
 The standalone [ASReview classifier workflow](docs/asreview_classifier.md) prepares TF-IDF/logistic-regression training from original human **1/0 screening labels**, with an internal holdout, a score for the complete OpenAlex discovery pool, and an independently blinded 300-paper validation sample. No human labels or trained models are published. Nothing is deployed to the live site until scientific validation is complete.
