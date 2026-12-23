@@ -1,18 +1,18 @@
 {
-  "generated_on": "2026-12-22",
-  "new_last_30_days": 59,
+  "generated_on": "2026-12-23",
+  "new_last_30_days": 58,
   "domains": {
-    "General food safety": 20,
-    "Microbiological hazards": 16,
+    "Microbiological hazards": 18,
+    "General food safety": 17,
     "Chemical hazards": 14,
     "Food fraud & authenticity": 9
   },
   "recent_ids": [
+    "doi:10.1108/sr-09-2026-0893",
+    "doi:10.1080/00032719.2026.2779708",
     "doi:10.1007/s00604-026-08665-5",
     "doi:10.1038/s41598-026-84461-8",
-    "doi:10.60105/josaet.2026.4.3.188-200",
-    "doi:10.3389/fnut.2026.2036619",
-    "doi:10.3389/frfst.2026.1999370"
+    "doi:10.60105/josaet.2026.4.3.188-200"
   ],
   "caveat": "Counts reflect ingestion into this prototype, not all papers published in the period."
 }

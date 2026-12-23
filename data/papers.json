@@ -2,28 +2,93 @@
   "meta": {
     "mode": "automated_candidates",
     "title": "Living AI for Food Safety",
-    "updated_at": "2026-12-22T14:07:06Z",
+    "updated_at": "2026-12-23T13:54:09Z",
     "note": "Automated candidate evidence map; not a validated systematic review. Publication-date search may miss delayed indexing.",
     "original_review_doi": "10.1038/s41538-026-00925-1",
     "source": "OpenAlex title/abstract search + optional LLM classification",
-    "retrieved": 4150,
-    "new_candidates": 4,
+    "retrieved": 4156,
+    "new_candidates": 2,
     "review_queue": 360,
     "lookback_days": null,
     "search_start": "2024-01-01",
-    "search_end": "2026-12-22",
+    "search_end": "2026-12-23",
     "max_pages": 20,
     "search_progress": {
       "status": "completed",
       "signature": "adff9f6a16d684ab",
       "calls_this_run": 106,
-      "last_checked": "2026-12-22",
+      "last_checked": "2026-12-23",
       "coverage_warnings": []
     },
     "query_count": 19,
     "llm_enabled": false
   },
   "papers": [
+    {
+      "id": "doi:10.1108/sr-09-2026-0893",
+      "doi": "10.1108/sr-09-2026-0893",
+      "title": "Advances in the application of digital PCR for co-localization analysis in the detection of foodborne pathogens",
+      "authors": [
+        "Yuanhui Ji",
+        "Zhipeng Cao",
+        "Lubin Wang",
+        "Zihang Xu",
+        "Chuanjin Cui"
+      ],
+      "date": "2026-12-23",
+      "year": 2026,
+      "journal": "Sensor Review",
+      "url": "https://doi.org/10.1108/sr-09-2026-0893",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-23",
+      "openalex_id": "https://openalex.org/W7253878188",
+      "domain": "Microbiological hazards",
+      "application": "Laboratory testing",
+      "data_type": "Genomics & sequencing",
+      "ai_method": "Deep learning",
+      "ai_family": "Deep learning (DL)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.66,
+        "reason": "Keyword evidence: 2 food-safety signals, 1 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.1080/00032719.2026.2779708",
+      "doi": "10.1080/00032719.2026.2779708",
+      "title": "Recent Advances in the Development of Biosensors Integrated with AI Technology for Food Quality Monitoring—A Review",
+      "authors": [
+        "Ravikumar Jayakumar",
+        "Kalabarathi Palanivelrajan",
+        "Monika Srinivasan",
+        "Ashok Kumar Sundramoorthy"
+      ],
+      "date": "2026-12-22",
+      "year": 2026,
+      "journal": "Analytical Letters",
+      "url": "https://doi.org/10.1080/00032719.2026.2779708",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-23",
+      "openalex_id": "https://openalex.org/W7253996556",
+      "domain": "Microbiological hazards",
+      "application": "Methods & perspectives",
+      "data_type": "Sensors & biosensors",
+      "ai_method": "Review / synthesis",
+      "ai_family": "Other / mixed",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.97,
+        "reason": "Keyword evidence: 5 food-safety signals, 5 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
     {
       "id": "doi:10.1038/s41598-026-84461-8",
       "doi": "10.1038/s41598-026-84461-8",
