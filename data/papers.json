@@ -2,28 +2,58 @@
   "meta": {
     "mode": "automated_candidates",
     "title": "Living AI for Food Safety",
-    "updated_at": "2026-12-23T13:54:09Z",
+    "updated_at": "2026-12-24T13:58:13Z",
     "note": "Automated candidate evidence map; not a validated systematic review. Publication-date search may miss delayed indexing.",
     "original_review_doi": "10.1038/s41538-026-00925-1",
     "source": "OpenAlex title/abstract search + optional LLM classification",
-    "retrieved": 4156,
+    "retrieved": 4160,
     "new_candidates": 2,
-    "review_queue": 360,
+    "review_queue": 361,
     "lookback_days": null,
     "search_start": "2024-01-01",
-    "search_end": "2026-12-23",
+    "search_end": "2026-12-24",
     "max_pages": 20,
     "search_progress": {
       "status": "completed",
       "signature": "adff9f6a16d684ab",
       "calls_this_run": 106,
-      "last_checked": "2026-12-23",
+      "last_checked": "2026-12-24",
       "coverage_warnings": []
     },
     "query_count": 19,
     "llm_enabled": false
   },
   "papers": [
+    {
+      "id": "doi:10.3389/fimag.2026.2037763",
+      "doi": "10.3389/fimag.2026.2037763",
+      "title": "Machine learning-based identification of pesticide-treated and untreated brinjal samples",
+      "authors": [
+        "Sweta G. Phegade",
+        "Monali Y. Khachane"
+      ],
+      "date": "2026-12-23",
+      "year": 2026,
+      "journal": "Frontiers in Imaging",
+      "url": "https://doi.org/10.3389/fimag.2026.2037763",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-24",
+      "openalex_id": "https://openalex.org/W7254145207",
+      "domain": "Chemical hazards",
+      "application": "Laboratory testing",
+      "data_type": "Spectroscopy",
+      "ai_method": "Deep learning",
+      "ai_family": "Deep learning (DL)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.97,
+        "reason": "Keyword evidence: 2 food-safety signals, 4 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
     {
       "id": "doi:10.1108/sr-09-2026-0893",
       "doi": "10.1108/sr-09-2026-0893",
@@ -42623,6 +42653,36 @@
         "status": "automated_candidate",
         "confidence": 0.66,
         "reason": "Keyword evidence: 2 food-safety signals, 1 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.15613/sijrs/2024/v11i1-2/49803",
+      "doi": "10.15613/sijrs/2024/v11i1-2/49803",
+      "title": "The Impact of Artificial Intelligence on Food Research",
+      "authors": [
+        "G Nandhini",
+        "Esther Rakel"
+      ],
+      "date": "2024-01-01",
+      "year": 2024,
+      "journal": "ScieXplore: International Journal of Research in Science",
+      "url": "https://doi.org/10.15613/sijrs/2024/v11i1-2/49803",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-24",
+      "openalex_id": "https://openalex.org/W7254200505",
+      "domain": "General food safety",
+      "application": "Early warning",
+      "data_type": "Text & reports",
+      "ai_method": "Deep learning",
+      "ai_family": "Deep learning (DL)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.84,
+        "reason": "Keyword evidence: 1 food-safety signals, 3 AI signals. Heuristic output requires validation.",
         "classification_method": "heuristic"
       }
     },
