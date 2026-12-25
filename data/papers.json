@@ -2,22 +2,22 @@
   "meta": {
     "mode": "automated_candidates",
     "title": "Living AI for Food Safety",
-    "updated_at": "2026-12-24T13:58:13Z",
+    "updated_at": "2026-12-25T13:51:55Z",
     "note": "Automated candidate evidence map; not a validated systematic review. Publication-date search may miss delayed indexing.",
     "original_review_doi": "10.1038/s41538-026-00925-1",
     "source": "OpenAlex title/abstract search + optional LLM classification",
-    "retrieved": 4160,
+    "retrieved": 4155,
     "new_candidates": 2,
-    "review_queue": 361,
+    "review_queue": 362,
     "lookback_days": null,
     "search_start": "2024-01-01",
-    "search_end": "2026-12-24",
+    "search_end": "2026-12-25",
     "max_pages": 20,
     "search_progress": {
       "status": "completed",
       "signature": "adff9f6a16d684ab",
-      "calls_this_run": 106,
-      "last_checked": "2026-12-24",
+      "calls_this_run": 105,
+      "last_checked": "2026-12-25",
       "coverage_warnings": []
     },
     "query_count": 19,
@@ -152,6 +152,38 @@
       }
     },
     {
+      "id": "doi:10.1016/j.mimet.2026.107828",
+      "doi": "10.1016/j.mimet.2026.107828",
+      "title": "Beyond laboratory accuracy: dataset shift and validation evidence for AI-based foodborne pathogen detection",
+      "authors": [
+        "Hariharan Balasubramaniam",
+        "Bhakyaraj Ramaiyan",
+        "Vinoth Kumar Venkatachalam",
+        "Jerish Joyner Janahar"
+      ],
+      "date": "2026-12-21",
+      "year": 2026,
+      "journal": "Journal of Microbiological Methods",
+      "url": "https://doi.org/10.1016/j.mimet.2026.107828",
+      "publication_type": "Review",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-25",
+      "openalex_id": "https://openalex.org/W7253925709",
+      "domain": "Microbiological hazards",
+      "application": "Laboratory testing",
+      "data_type": "Imaging & microscopy",
+      "ai_method": "Other / unspecified",
+      "ai_family": "Other / mixed",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.84,
+        "reason": "Keyword evidence: 3 food-safety signals, 1 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
       "id": "doi:10.1007/s00604-026-08665-5",
       "doi": "10.1007/s00604-026-08665-5",
       "title": "Machine learning-assisted phage-mediated colorimetric and fluorescent dual-mode immunoassay for detection of pathogenic Escherichia coli in food",
@@ -186,6 +218,37 @@
         "status": "automated_candidate",
         "confidence": 0.66,
         "reason": "Keyword evidence: 2 food-safety signals, 1 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.70491/tifda.v3i2.165",
+      "doi": "10.70491/tifda.v3i2.165",
+      "title": "Benchmarking Transfer Learning Architectures for Visual Food Spoilage Detection: A Literature-Based Study Toward School Meal Safety Screening",
+      "authors": [
+        "Yahya Yahya",
+        "Eva Novianti",
+        "Muswar Muslim"
+      ],
+      "date": "2026-12-20",
+      "year": 2026,
+      "journal": "Journal Technology Information and Data Analytic",
+      "url": "https://doi.org/10.70491/tifda.v3i2.165",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-25",
+      "openalex_id": "https://openalex.org/W7254258769",
+      "domain": "General food safety",
+      "application": "Laboratory testing",
+      "data_type": "Imaging & microscopy",
+      "ai_method": "Deep learning",
+      "ai_family": "Deep learning (DL)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.97,
+        "reason": "Keyword evidence: 2 food-safety signals, 3 AI signals. Heuristic output requires validation.",
         "classification_method": "heuristic"
       }
     },

@@ -2100,6 +2100,13 @@
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
   {
+    "id": "doi:10.15316/selcukjafsci.1968248",
+    "title": "Classification of Mushroom Species Using Deep Learning",
+    "doi": "10.15316/selcukjafsci.1968248",
+    "score": 0.48,
+    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
+  },
+  {
     "id": "doi:10.3389/fsybi.2026.1977859",
     "title": "Discovering and engineering ligand-binding domains for chemically induced dimerisation-based biosensors",
     "doi": "10.3389/fsybi.2026.1977859",
