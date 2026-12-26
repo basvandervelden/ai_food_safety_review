@@ -693,6 +693,13 @@
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
   {
+    "id": "doi:10.1002/minf.202400357",
+    "title": "Development of Machine Learning‐Based Models for Mutagenicity Predictions with Applications to Non‐Sugar Sweeteners",
+    "doi": "10.1002/minf.202400357",
+    "score": 0.48,
+    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
+  },
+  {
     "id": "doi:10.1016/j.foodchem.2025.145170",
     "title": "Analysis of food safety based on machine learning: A comprehensive review and future prospects",
     "doi": "10.1016/j.foodchem.2025.145170",
@@ -724,13 +731,6 @@
     "id": "doi:10.1002/adfm.202507044",
     "title": "Tongue‐Inspired Dual‐Mode Sensing System for Effective Liquid Identification",
     "doi": "10.1002/adfm.202507044",
-    "score": 0.48,
-    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
-  },
-  {
-    "id": "doi:10.1002/minf.202400357",
-    "title": "Development of Machine Learning‐Based Models for Mutagenicity Predictions with Applications to Non‐Sugar Sweeteners",
-    "doi": "10.1002/minf.202400357",
     "score": 0.48,
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
@@ -1561,6 +1561,13 @@
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
   {
+    "id": "doi:10.1002/npp2.70059",
+    "title": "Uptake, metabolism, and bioremediation of neonicotinoid insecticides in soil–plant systems: A review",
+    "doi": "10.1002/npp2.70059",
+    "score": 0.48,
+    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
+  },
+  {
     "id": "doi:10.3390/photonics13090889",
     "title": "Microstructured Optical Sensors: Design, Fabrication, and Applications",
     "doi": "10.3390/photonics13090889",
@@ -1571,6 +1578,13 @@
     "id": "doi:10.1039/d6an00221h",
     "title": "Antibiotic residue detection based on SERS technology: enhancement mechanisms, material innovations, and challenges in on-site applications",
     "doi": "10.1039/d6an00221h",
+    "score": 0.48,
+    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
+  },
+  {
+    "id": "doi:10.1111/1541-4337.70653",
+    "title": "Biomimetic Design of Biopolymer‐Based Water‐Resistant Food Packaging Materials",
+    "doi": "10.1111/1541-4337.70653",
     "score": 0.48,
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
@@ -1592,20 +1606,6 @@
     "id": "doi:10.1016/j.isci.2026.117470",
     "title": "Beyond predictive accuracy: A case for mechanism-informed, uncertainty-aware machine learning in food microbiology",
     "doi": "10.1016/j.isci.2026.117470",
-    "score": 0.48,
-    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
-  },
-  {
-    "id": "doi:10.1111/1541-4337.70653",
-    "title": "Biomimetic Design of Biopolymer‐Based Water‐Resistant Food Packaging Materials",
-    "doi": "10.1111/1541-4337.70653",
-    "score": 0.48,
-    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
-  },
-  {
-    "id": "doi:10.1002/npp2.70059",
-    "title": "Uptake, metabolism, and bioremediation of neonicotinoid insecticides in soil–plant systems: A review",
-    "doi": "10.1002/npp2.70059",
     "score": 0.48,
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
@@ -1764,6 +1764,13 @@
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
   {
+    "id": "doi:10.1002/cnma.70289",
+    "title": "Multicolored CQDs Synthesis via Solvent Effects: Machine Learning to Establish a Prediction Model and Portable Detection of NO 2 −",
+    "doi": "10.1002/cnma.70289",
+    "score": 0.48,
+    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
+  },
+  {
     "id": "doi:10.1186/s43014-026-00397-6",
     "title": "Smart screening of acrylamide in biscuits using NIR spectroscopy and machine learning modeling: a PAT-oriented study",
     "doi": "10.1186/s43014-026-00397-6",
@@ -1774,13 +1781,6 @@
     "id": "doi:10.1016/j.cej.2026.178048",
     "title": "Single atom anchored covalent organic framework assisted with machine learning for high-throughput pesticides discrimination",
     "doi": "10.1016/j.cej.2026.178048",
-    "score": 0.48,
-    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
-  },
-  {
-    "id": "doi:10.1002/cnma.70289",
-    "title": "Multicolored CQDs Synthesis via Solvent Effects: Machine Learning to Establish a Prediction Model and Portable Detection of NO 2 −",
-    "doi": "10.1002/cnma.70289",
     "score": 0.48,
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
@@ -2037,6 +2037,13 @@
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
   {
+    "id": "doi:10.1002/adsu.202501302",
+    "title": "Application and Machine Learning‐Assisted Recognition of MOF‐Based Fluorescent Sensors in the Detection of Food Contaminants",
+    "doi": "10.1002/adsu.202501302",
+    "score": 0.48,
+    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
+  },
+  {
     "id": "doi:10.1021/acs.analchem.5c07000",
     "title": "A Smartphone-Read, Machine Learning-Enhanced Lanthanide Hydrogel Sensor for Multimodal and On-Site Detection of Kanamycin in Food Safety",
     "doi": "10.1021/acs.analchem.5c07000",
@@ -2075,13 +2082,6 @@
     "id": "doi:10.1016/j.jenvman.2026.128545",
     "title": "Novel simple accurate detection of microplastics based on image of photoluminescent nanoparticle carbon dots via machine learning and deep feature embedding",
     "doi": "10.1016/j.jenvman.2026.128545",
-    "score": 0.48,
-    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
-  },
-  {
-    "id": "doi:10.1002/adsu.202501302",
-    "title": "Application and Machine Learning‐Assisted Recognition of MOF‐Based Fluorescent Sensors in the Detection of Food Contaminants",
-    "doi": "10.1002/adsu.202501302",
     "score": 0.48,
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
