@@ -1428,6 +1428,13 @@
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
   {
+    "id": "doi:10.1016/j.foodcont.2026.112874",
+    "title": "X-Ray-Based Imaging Techniques for Inspection of Food of Animal Origin: a Scoping Review",
+    "doi": "10.1016/j.foodcont.2026.112874",
+    "score": 0.48,
+    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
+  },
+  {
     "id": "doi:10.22214/ijraset.2026.85030",
     "title": "Food Waste Intelligence: A Predictive-Prescriptive Machine Learning Framework for Food Waste Reduction and Surplus Donation Analysis",
     "doi": "10.22214/ijraset.2026.85030",
