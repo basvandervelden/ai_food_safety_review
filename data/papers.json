@@ -2,28 +2,131 @@
   "meta": {
     "mode": "automated_candidates",
     "title": "Living AI for Food Safety",
-    "updated_at": "2026-12-30T14:24:41Z",
+    "updated_at": "2026-12-31T14:37:00Z",
     "note": "Automated candidate evidence map; not a validated systematic review. Publication-date search may miss delayed indexing.",
     "original_review_doi": "10.1038/s41538-026-00925-1",
     "source": "OpenAlex title/abstract search + optional LLM classification",
-    "retrieved": 4164,
-    "new_candidates": 0,
-    "review_queue": 364,
+    "retrieved": 4176,
+    "new_candidates": 6,
+    "review_queue": 365,
     "lookback_days": null,
     "search_start": "2024-01-01",
-    "search_end": "2026-12-30",
+    "search_end": "2026-12-31",
     "max_pages": 20,
     "search_progress": {
       "status": "completed",
       "signature": "adff9f6a16d684ab",
       "calls_this_run": 106,
-      "last_checked": "2026-12-30",
+      "last_checked": "2026-12-31",
       "coverage_warnings": []
     },
     "query_count": 19,
     "llm_enabled": false
   },
   "papers": [
+    {
+      "id": "doi:10.57041/4m7mk314",
+      "doi": "10.57041/4m7mk314",
+      "title": "Smart Poultry Houses for A Sustainable Global Future: Use of Information Technologies and Artificial Intelligence in Poultry Production",
+      "authors": [
+        "Ghulan Abbas",
+        "Muhammad Asif Naveed",
+        "Sirzameen Khan",
+        "Imtiaz Hussain",
+        "Musa Arshad",
+        "Laiba Idrees",
+        "Bashar A M Lehmood",
+        "Zubair Mujeeb",
+        "Bilal Qasim",
+        "Amir Arshad",
+        "Mohsin Munawwar"
+      ],
+      "date": "2026-12-29",
+      "year": 2026,
+      "journal": "Journal of Artificial Intelligence and Computing",
+      "url": "https://doi.org/10.57041/4m7mk314",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-31",
+      "openalex_id": "https://openalex.org/W7255245678",
+      "domain": "General food safety",
+      "application": "Risk forecasting",
+      "data_type": "Imaging & microscopy",
+      "ai_method": "Classical machine learning",
+      "ai_family": "Machine learning (ML)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.84,
+        "reason": "Keyword evidence: 1 food-safety signals, 3 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.22037/afb.v13i1.54253",
+      "doi": "10.22037/afb.v13i1.54253",
+      "title": "Foodomics: From Molecular Discovery to Analytical Validation and Industrial Applications",
+      "authors": [
+        "Nasrin Amiri Dashatan",
+        "Seyedeh Neda Mousavi",
+        "Mahdis Nazari",
+        "Lobat Tayebi",
+        "Masoumeh Farahani",
+        "Mostafa Rezaei-Tavirani"
+      ],
+      "date": "2026-12-29",
+      "year": 2026,
+      "journal": "Applied food biotechnology",
+      "url": "https://doi.org/10.22037/afb.v13i1.54253",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-31",
+      "openalex_id": "https://openalex.org/W7255210300",
+      "domain": "Food fraud & authenticity",
+      "application": "Laboratory testing",
+      "data_type": "Mass spectrometry",
+      "ai_method": "Classical machine learning",
+      "ai_family": "Machine learning (ML)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.97,
+        "reason": "Keyword evidence: 3 food-safety signals, 2 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.1111/1541-4337.70757",
+      "doi": "10.1111/1541-4337.70757",
+      "title": "Artificial Intelligence and Machine Learning for Aflatoxin Detection: Recent Advances, Challenges, and Future Perspectives",
+      "authors": [
+        "K. Gobikanila",
+        "P. R. Jeyaramraja"
+      ],
+      "date": "2026-12-29",
+      "year": 2026,
+      "journal": "Comprehensive Reviews in Food Science and Food Safety",
+      "url": "https://doi.org/10.1111/1541-4337.70757",
+      "publication_type": "Review",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-31",
+      "openalex_id": "https://openalex.org/W7255202608",
+      "domain": "Chemical hazards",
+      "application": "Laboratory testing",
+      "data_type": "Spectroscopy",
+      "ai_method": "Classical machine learning",
+      "ai_family": "Machine learning (ML)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.84,
+        "reason": "Keyword evidence: 2 food-safety signals, 2 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
     {
       "id": "doi:10.1002/smll.77285",
       "doi": "10.1002/smll.77285",
@@ -681,6 +784,37 @@
         "status": "automated_candidate",
         "confidence": 0.97,
         "reason": "Keyword evidence: 2 food-safety signals, 4 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.56741/iistr.esl.002718",
+      "doi": "10.56741/iistr.esl.002718",
+      "title": "Design of a Machine Learning-Based Food Safety Monitoring System for the Early Detection of Staple Food Safety and Quality",
+      "authors": [
+        "Rizky Stighfarrinata",
+        "Moh Yusuf Dawud",
+        "Novi Marlyana"
+      ],
+      "date": "2026-12-05",
+      "year": 2026,
+      "journal": "Engineering Science Letter",
+      "url": "https://doi.org/10.56741/iistr.esl.002718",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-31",
+      "openalex_id": "https://openalex.org/W7255258491",
+      "domain": "General food safety",
+      "application": "Laboratory testing",
+      "data_type": "Other",
+      "ai_method": "Deep learning",
+      "ai_family": "Deep learning (DL)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.84,
+        "reason": "Keyword evidence: 1 food-safety signals, 5 AI signals. Heuristic output requires validation.",
         "classification_method": "heuristic"
       }
     },
@@ -27439,6 +27573,37 @@
       }
     },
     {
+      "id": "doi:10.25163/microbbioacts.8110461",
+      "doi": "10.25163/microbbioacts.8110461",
+      "title": "Environmental Drivers of Bacterial Growth with Predictive Computational Models for Health and Industry: A Systematic Review",
+      "authors": [
+        "Prachi Gurudiwan",
+        "Ragini Patel",
+        "Urvashi Jain"
+      ],
+      "date": "2025-07-20",
+      "year": 2025,
+      "journal": "Microbial Bioactives",
+      "url": "https://doi.org/10.25163/microbbioacts.8110461",
+      "publication_type": "Review",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-31",
+      "openalex_id": "https://openalex.org/W7133491084",
+      "domain": "Microbiological hazards",
+      "application": "Methods & perspectives",
+      "data_type": "Genomics & sequencing",
+      "ai_method": "Review / synthesis",
+      "ai_family": "Other / mixed",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.66,
+        "reason": "Keyword evidence: 1 food-safety signals, 2 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
       "id": "doi:10.56355/ijfrls.2025.3.2.0022",
       "doi": "10.56355/ijfrls.2025.3.2.0022",
       "title": "Evaluating the effectiveness of AI-driven anomaly detection in food safety compliance monitoring",
@@ -28259,6 +28424,37 @@
         "status": "automated_candidate",
         "confidence": 0.97,
         "reason": "Keyword evidence: 6 food-safety signals, 5 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
+    {
+      "id": "doi:10.61503/cissmp.v4i2.439",
+      "doi": "10.61503/cissmp.v4i2.439",
+      "title": "Artificial Intelligence-Driven Transformation of Food Safety Management Systems: Integrating HACCP and ISO 22000 for Enhanced Food Quality Assurance and Public Health Protection",
+      "authors": [
+        "Wajahat Hussain Aslam",
+        "Ayesha Siddiqa",
+        "Umm-e-Mabad"
+      ],
+      "date": "2025-06-30",
+      "year": 2025,
+      "journal": "Contemporary Issues in Social Sciences and Management Practices",
+      "url": "https://doi.org/10.61503/cissmp.v4i2.439",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2026-12-31",
+      "openalex_id": "https://openalex.org/W7255221195",
+      "domain": "General food safety",
+      "application": "Inspection & enforcement",
+      "data_type": "Imaging & microscopy",
+      "ai_method": "Classical machine learning",
+      "ai_family": "Machine learning (ML)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.97,
+        "reason": "Keyword evidence: 2 food-safety signals, 4 AI signals. Heuristic output requires validation.",
         "classification_method": "heuristic"
       }
     },
