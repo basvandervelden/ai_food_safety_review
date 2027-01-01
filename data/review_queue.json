@@ -2345,6 +2345,13 @@
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
   {
+    "id": "doi:10.1016/j.jspr.2026.103380",
+    "title": "A progressive multi-task chemometric framework for FT-NIR qualitative and quantitative analysis of wheat flour individually spiked with four mycotoxins",
+    "doi": "10.1016/j.jspr.2026.103380",
+    "score": 0.48,
+    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
+  },
+  {
     "id": "doi:10.1021/acs.analchem.6c06359",
     "title": "Breaking the Single-Mode Bottleneck of Natural Dyes via MOF Confinement for Intelligent Lateral Flow Immunoassays",
     "doi": "10.1021/acs.analchem.6c06359",
@@ -2432,6 +2439,13 @@
     "id": "doi:10.1016/j.foodres.2026.118936",
     "title": "Exploring relaxation features for rapid identification of olive oil adulteration via low-field nuclear magnetic resonance integrated with chemometrics",
     "doi": "10.1016/j.foodres.2026.118936",
+    "score": 0.48,
+    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
+  },
+  {
+    "id": "doi:10.55976/fnds.420261700198-216",
+    "title": "The Microbiome-to-Market (M2M) framework: A proposed integrated analytical–regulatory model for gut-health-targeted functional foods in indonesia and the ASEAN region",
+    "doi": "10.55976/fnds.420261700198-216",
     "score": 0.48,
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },

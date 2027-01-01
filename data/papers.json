@@ -2,28 +2,57 @@
   "meta": {
     "mode": "automated_candidates",
     "title": "Living AI for Food Safety",
-    "updated_at": "2026-12-31T14:37:00Z",
+    "updated_at": "2027-01-01T15:01:36Z",
     "note": "Automated candidate evidence map; not a validated systematic review. Publication-date search may miss delayed indexing.",
     "original_review_doi": "10.1038/s41538-026-00925-1",
     "source": "OpenAlex title/abstract search + optional LLM classification",
-    "retrieved": 4176,
-    "new_candidates": 6,
-    "review_queue": 365,
+    "retrieved": 4189,
+    "new_candidates": 1,
+    "review_queue": 367,
     "lookback_days": null,
     "search_start": "2024-01-01",
-    "search_end": "2026-12-31",
+    "search_end": "2027-01-01",
     "max_pages": 20,
     "search_progress": {
       "status": "completed",
       "signature": "adff9f6a16d684ab",
-      "calls_this_run": 106,
-      "last_checked": "2026-12-31",
+      "calls_this_run": 125,
+      "last_checked": "2027-01-01",
       "coverage_warnings": []
     },
     "query_count": 19,
     "llm_enabled": false
   },
   "papers": [
+    {
+      "id": "doi:10.38061/idunas.1929060",
+      "doi": "10.38061/idunas.1929060",
+      "title": "Applied Perspectives of AI-Enabled Spectroscopy in Biomedical and Food Safety: Challenges and Opportunities",
+      "authors": [
+        "D. Singh"
+      ],
+      "date": "2026-12-31",
+      "year": 2026,
+      "journal": "Natural and Applied Sciences Journal",
+      "url": "https://doi.org/10.38061/idunas.1929060",
+      "publication_type": "Research article",
+      "source": "OpenAlex",
+      "first_seen": "2027-01-01",
+      "openalex_id": "https://openalex.org/W7255379869",
+      "domain": "Microbiological hazards",
+      "application": "Laboratory testing",
+      "data_type": "Spectroscopy",
+      "ai_method": "Classical machine learning",
+      "ai_family": "Machine learning (ML)",
+      "source_group": "automated_candidate",
+      "summary": "Automated candidate identified from title and abstract. Open the source to assess the study.",
+      "screening": {
+        "status": "automated_candidate",
+        "confidence": 0.84,
+        "reason": "Keyword evidence: 2 food-safety signals, 2 AI signals. Heuristic output requires validation.",
+        "classification_method": "heuristic"
+      }
+    },
     {
       "id": "doi:10.57041/4m7mk314",
       "doi": "10.57041/4m7mk314",
