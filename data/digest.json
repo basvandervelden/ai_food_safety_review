@@ -1,10 +1,10 @@
 {
-  "generated_on": "2027-01-01",
-  "new_last_30_days": 50,
+  "generated_on": "2027-01-02",
+  "new_last_30_days": 47,
   "domains": {
-    "Microbiological hazards": 18,
-    "General food safety": 17,
-    "Food fraud & authenticity": 8,
+    "Microbiological hazards": 17,
+    "General food safety": 16,
+    "Food fraud & authenticity": 7,
     "Chemical hazards": 7
   },
   "recent_ids": [

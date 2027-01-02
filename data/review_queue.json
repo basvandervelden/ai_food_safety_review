@@ -1743,13 +1743,6 @@
     "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
   },
   {
-    "id": "doi:10.36085/jsai.v9i2.10555",
-    "title": "Modeling Public Issues and Attitudes Toward the Free Nutritious Meals Program Using a Hybrid BERTopic and IndoBERT Architecture",
-    "doi": "10.36085/jsai.v9i2.10555",
-    "score": 0.48,
-    "reason": "Keyword evidence: 1 food-safety signals, 1 AI signals. Heuristic output requires validation."
-  },
-  {
     "id": "doi:10.1007/s10068-026-02210-z",
     "title": "Interoperable artificial intelligence for food safety management systems across the food supply chain: a systematic review",
     "doi": "10.1007/s10068-026-02210-z",
